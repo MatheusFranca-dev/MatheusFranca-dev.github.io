@@ -1,1 +1,798 @@
-<!DOCTYPE html><html lang="en" data-mode="dark" ><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><meta name="day-prompt" content="days ago"><meta name="hour-prompt" content="hours ago"><meta name="minute-prompt" content="minutes ago"><meta name="justnow-prompt" content="just now"><meta name="generator" content="Jekyll v4.2.1" /><meta property="og:title" content="Warthog" /><meta property="og:locale" content="en" /><meta name="description" content="The idea of this project is to develop mobile robot techniques and autonomous navigation. For that, a mobile platform called Warthog was used, a robot manufactured by the company Clearpath Robotics." /><meta property="og:description" content="The idea of this project is to develop mobile robot techniques and autonomous navigation. For that, a mobile platform called Warthog was used, a robot manufactured by the company Clearpath Robotics." /><link rel="canonical" href="https://matheusfranca-dev.github.io/posts/warthog_project/" /><meta property="og:url" content="https://matheusfranca-dev.github.io/posts/warthog_project/" /><meta property="og:site_name" content="Matheus França" /><meta property="og:type" content="article" /><meta property="article:published_time" content="2021-04-10T10:00:00+08:00" /><meta name="twitter:card" content="summary" /><meta property="twitter:title" content="Warthog" /><meta name="twitter:site" content="@twitter_username" /> <script type="application/ld+json"> {"description":"The idea of this project is to develop mobile robot techniques and autonomous navigation. For that, a mobile platform called Warthog was used, a robot manufactured by the company Clearpath Robotics.","url":"https://matheusfranca-dev.github.io/posts/warthog_project/","@type":"BlogPosting","headline":"Warthog","dateModified":"2025-05-28T04:42:22+08:00","datePublished":"2021-04-10T10:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://matheusfranca-dev.github.io/posts/warthog_project/"},"@context":"https://schema.org"}</script><title>Warthog | Matheus França</title><link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicons/favicon-16x16.png"><link rel="manifest" href="/assets/img/favicons/site.webmanifest"><link rel="shortcut icon" href="/assets/img/favicons/favicon.ico"><meta name="apple-mobile-web-app-title" content="Matheus França"><meta name="application-name" content="Matheus França"><meta name="msapplication-TileColor" content="#da532c"><meta name="msapplication-config" content="/assets/img/favicons/browserconfig.xml"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://fonts.gstatic.com"><link rel="preconnect" href="https://www.google-analytics.com" crossorigin="use-credentials"><link rel="dns-prefetch" href="https://www.google-analytics.com"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.11.2/css/all.min.css"><link rel="stylesheet" href="/assets/css/style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/afeld/bootstrap-toc@1.0.1/dist/bootstrap-toc.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/magnific-popup@1.1.0/dist/magnific-popup.min.css"> <script src="https://cdn.jsdelivr.net/npm/jquery@3/dist/jquery.min.js"></script><body data-spy="scroll" data-target="#toc" data-topbar-visible="true"><div id="sidebar" class="d-flex flex-column align-items-end" lang="en"><div class="profile-wrapper text-center"><div id="avatar"> <a href="/" alt="avatar" class="mx-auto"> <img src="/assets/img/matheus_franca.jpeg" alt="avatar" onerror="this.style.display='none'"> </a></div><div class="site-title mt-3"> <a href="/">Matheus França</a></div><div class="site-subtitle font-italic">MSc | Researcher in Robotics, Computer Vision, Control and Artificial Intelligence</div></div><ul class="w-100"><li class="nav-item"> <a href="/" class="nav-link"> <i class="fa-fw fas fa-home ml-xl-3 mr-xl-3 unloaded"></i> <span>PROJECTS</span> </a><li class="nav-item"> <a href="/articles/" class="nav-link"> <i class="fa-fw fas fa-newspaper ml-xl-3 mr-xl-3 unloaded"></i> <span>ARTICLES</span> </a><li class="nav-item"> <a href="/education/" class="nav-link"> <i class="fa-fw fas fa-user-tie ml-xl-3 mr-xl-3 unloaded"></i> <span>EDUCATION</span> </a><li class="nav-item"> <a href="/professional/" class="nav-link"> <i class="fa-fw fas fa-user-tie ml-xl-3 mr-xl-3 unloaded"></i> <span>PROFESSIONAL</span> </a><li class="nav-item"> <a href="/publications/" class="nav-link"> <i class="fa-fw fas fa-file ml-xl-3 mr-xl-3 unloaded"></i> <span>PUBLICATIONS</span> </a><li class="nav-item"> <a href="/about/" class="nav-link"> <i class="fa-fw fas fa-info-circle ml-xl-3 mr-xl-3 unloaded"></i> <span>ABOUT</span> </a></ul><div class="sidebar-bottom mt-auto d-flex flex-wrap justify-content-center align-items-center"> <a href="https://github.com/MatheusFranca-dev" aria-label="github" target="_blank" rel="noopener"> <i class="fab fa-github"></i></a> <a href=" javascript:location.href = 'mailto:' + ['br_matheus','hotmail.com'].join('@')" aria-label="email" > <i class="fas fa-envelope"></i></a> <a href="https://www.linkedin.com/in/matheus-frança-b62044150" aria-label="linkedin" target="_blank" rel="noopener"> <i class="fab fa-linkedin"></i></a> <a href="http://lattes.cnpq.br/3770120221319163" aria-label="cv-pt" target="_blank" rel="noopener"> <i class="fas fa-file-alt"></i>Pt</a> <a href="https://drive.google.com/file/d/1L-oW9iLjMZbTlXX4VDT9sDeqbmtxeQ2u/view?usp=sharing" aria-label="cv-en" target="_blank" rel="noopener"> <i class="fas fa-file-alt"></i>En</a></div></div><div id="topbar-wrapper" class="row justify-content-center"><div id="topbar" class="col-11 d-flex h-100 align-items-center justify-content-between"> <span id="breadcrumb"> <span> <a href="/"> Projects </a> </span> <span>Warthog</span> </span> <i id="sidebar-trigger" class="fas fa-bars fa-fw"></i><div id="topbar-title"> Post</div><i id="search-trigger" class="fas fa-search fa-fw"></i> <span id="search-wrapper" class="align-items-center"> <i class="fas fa-search fa-fw"></i> <input class="form-control" id="search-input" type="search" aria-label="search" autocomplete="off" placeholder="Search..."> <i class="fa fa-times-circle fa-fw" id="search-cleaner"></i> </span> <span id="search-cancel" >Cancel</span></div></div><div id="main-wrapper"><div id="main"><div class="row"><div id="core-wrapper" class="col-12 col-lg-11 col-xl-8"><div class="post pl-1 pr-1 pl-sm-2 pr-sm-2 pl-md-4 pr-md-4"> <img data-src="/assets/img/warthog/WarthogGallery.jpg" class="preview-img bg" alt="Warthog" data-proofer-ignore><h1 data-toc-skip>Warthog</h1><div class="post-meta text-muted"><div> By <em> <a href="https://github.com/MatheusFranca-dev">Matheus Henrique Nunes França</a> </em></div><div class="d-flex"><div> <span> Posted <em class="timeago" date="2021-04-10 10:00:00 +0800" data-toggle="tooltip" data-placement="bottom" title="Sat, Apr 10, 2021, 10:00 AM +0800" >Apr 10, 2021</em> </span> <span> Updated <em class="timeago" date="2025-05-27 17:42:22 -0300 " data-toggle="tooltip" data-placement="bottom" title="Tue, May 27, 2025, 5:42 PM -0300" >May 27</em> </span> <span class="readtime" data-toggle="tooltip" data-placement="bottom" title="312 words"> <em>1 min</em> read</span></div></div></div><div class="post-content"><p>The idea of this project is to develop mobile robot techniques and autonomous navigation. For that, a mobile platform called Warthog was used, a robot manufactured by the company <a href="https://clearpathrobotics.com/warthog-unmanned-ground-vehicle-robot/">Clearpath Robotics</a>.</p><h3 id="purpose-of-the-project">Purpose of the Project <a href="#purpose-of-the-project" class="anchor"><i class="fas fa-hashtag"></i></a></h3></h3><p>For the movement of a mobile robot to be performed autonomously, it must be able to carry out, without the intervention of an external controller, the planning and execution of trajectories in the desired operating environment, the avoidance of obstacles and the location and mapping of environment, which is known as autonomous navigation. Autonomous navigation is essential for a robot to be able to perform a wide range of tasks, such as moving from one point to another in an unfamiliar environment.</p><p>The project aims to use warthog robot for navigation, localization and mapping, to develop and train slam techniques. All this with ROS integration.</p><h2 id="techniques-developed">Techniques developed <a href="#techniques-developed" class="anchor"><i class="fas fa-hashtag"></i></a></h2></h2><h3 id="navigation">Navigation <a href="#navigation" class="anchor"><i class="fas fa-hashtag"></i></a></h3></h3><p>Navigation is responsible for carrying out the movement of the robot given an objective position.</p><h3 id="perception">Perception: <a href="#perception" class="anchor"><i class="fas fa-hashtag"></i></a></h3></h3><p>The perception module is responsible for providing the robot with the ability to perceive the environment around it through data from on-board sensors.</p><h3 id="planning">Planning: <a href="#planning" class="anchor"><i class="fas fa-hashtag"></i></a></h3></h3><p>Responsible for calculating collision-free routes.</p><h3 id="mapping">Mapping: <a href="#mapping" class="anchor"><i class="fas fa-hashtag"></i></a></h3></h3><p>From the images of the stereo camera, the area covered by the robot is mapped.</p><h3 id="localization">Localization <a href="#localization" class="anchor"><i class="fas fa-hashtag"></i></a></h3></h3><p>The robot location is performed through visual odometry.</p><div class="container"> <iframe class="responsive-iframe" src="https://www.youtube.com/embed/HzJX0vbLYgo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div><h3 id="rtabmap">Rtabmap <a href="#rtabmap" class="anchor"><i class="fas fa-hashtag"></i></a></h3></h3><p>I used a ROS package wrapper from RTAB-Map (Real-Time Appearance-Based Mapping), an RGB-D SLAM approach based on a global loop-closing detector with real-time constraints. This package can be used to generate 3D point clouds from the environment and/or to create a 2D occupancy grid map for navigation. Below you can see my experience with this package.</p><p><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 450 450'%3E%3C/svg%3E" data-src="/assets/img/warthog/v1_rtabmap.png" alt="diagram" width="450" height="450" data-proofer-ignore> <em>Rtabmap with Warthog robot</em></p><h2 id="code">Code <a href="#code" class="anchor"><i class="fas fa-hashtag"></i></a></h2></h2><p>The project was all done in a simulation environment and all the code can be found in the repository following the <a href="https://github.com/MatheusFranca-dev/warthog_navigation">link</a>.</p><h2 id="development-team">Development team <a href="#development-team" class="anchor"><i class="fas fa-hashtag"></i></a></h2></h2><center><div><div class=" col-xl-auto offset-xl-0 col-lg-4 offset-lg-0"><table class="table-borderless highlight"><thead><tr><th><center><img data-src="/assets/img/matheus_franca.jpeg" width="100" alt="Matheus" class="img-fluid rounded-circle" data-proofer-ignore></center><th><tbody><tr class="font-weight-bolder" style="text-align: center margin-top: 0"><td width="100%"><center><a href="https://www.linkedin.com/in/matheus-frança-b62044150">Matheus França</a></center><td></table></div></div></center><p><br /></p><h2 id="project-summary">Project Summary <a href="#project-summary" class="anchor"><i class="fas fa-hashtag"></i></a></h2></h2><ol><li>Category: <font color="#fbb117">Mobile Robotics</font><li>Start date: <font color="#fbb117">April/2021</font><li>End date: <font color="#fbb117">April/2021</font></ol></div><div class="post-tail-wrapper text-muted"><div class="post-tail-bottom d-flex justify-content-between align-items-center mt-3 pt-5 pb-2"><div class="license-wrapper"> This post is licensed under <a href="https://creativecommons.org/licenses/by/4.0/"> CC BY 4.0 </a> by the author.</div><div class="share-wrapper"> <span class="share-label text-muted mr-1">Share</span> <span class="share-icons"> <a href="https://twitter.com/intent/tweet?text=Warthog - Matheus França&url=https://matheusfranca-dev.github.io/posts/warthog_project/" data-toggle="tooltip" data-placement="top" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter"> <i class="fa-fw fab fa-twitter"></i> </a> <a href="https://www.facebook.com/sharer/sharer.php?title=Warthog - Matheus França&u=https://matheusfranca-dev.github.io/posts/warthog_project/" data-toggle="tooltip" data-placement="top" title="Facebook" target="_blank" rel="noopener" aria-label="Facebook"> <i class="fa-fw fab fa-facebook-square"></i> </a> <a href="https://telegram.me/share?text=Warthog - Matheus França&url=https://matheusfranca-dev.github.io/posts/warthog_project/" data-toggle="tooltip" data-placement="top" title="Telegram" target="_blank" rel="noopener" aria-label="Telegram"> <i class="fa-fw fab fa-telegram"></i> </a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://matheusfranca-dev.github.io/posts/warthog_project/" data-toggle="tooltip" data-placement="top" title="Linkedin" target="_blank" rel="noopener" aria-label="Linkedin"> <i class="fa-fw fab fa-linkedin"></i> </a> <i id="copy-link" class="fa-fw fas fa-link small" data-toggle="tooltip" data-placement="top" title="Copy link" title-succeed="Link copied successfully!"> </i> </span></div></div></div></div></div><div id="panel-wrapper" class="col-xl-3 pl-2 text-muted"><div class="access"><div id="access-lastmod" class="post"><div class="panel-heading">Recently Updated</div><ul class="post-content pl-0 pb-1 ml-1 mt-2"><li><a href="/posts/testbench_project/">Test Bench</a><li><a href="/posts/bbot-project/">Bbot - Balancing Robot</a><li><a href="/posts/multi-robot-project/">Multi-Robot System</a><li><a href="/posts/horus_project/">Horus</a><li><a href="/posts/pan-tilt/">Pan&Tilt</a></ul></div></div><script src="https://cdn.jsdelivr.net/gh/afeld/bootstrap-toc@1.0.1/dist/bootstrap-toc.min.js"></script><div id="toc-wrapper" class="pl-0 pr-4 mb-5"><div class="panel-heading pl-3 pt-2 mb-2">Contents</div><nav id="toc" data-toggle="toc"></nav></div></div></div><div class="row"><div class="col-12 col-lg-11 col-xl-8"><div id="tail-wrapper" class="pl-1 pr-1 pl-sm-2 pr-sm-2 pl-md-4 pr-md-4"><div id="related-posts" class="mt-5 mb-2 mb-sm-4"><h3 class="pt-2 mt-1 mb-4 ml-1" data-toc-skip>Further Reading</h3><div class="card-deck mb-4"><div class="card"> <a href="/posts/atomus-project/"><div class="card-body"> <em class="timeago small" date="2025-01-10 12:00:00 +0800" >Jan 10</em><h3 class="pt-0 mt-1 mb-3" data-toc-skip>Atomus Humanoid</h3><div class="text-muted small"><p> Atomus is a custom-designed humanoid robot developed to explore advanced locomotion control strategies. The idea is to create an open-source platform that allows researchers and enthusiasts to expe...</p></div></div></a></div><div class="card"> <a href="/posts/multi-robot-project/"><div class="card-body"> <em class="timeago small" date="2023-10-10 12:00:00 +0800" >Oct 10, 2023</em><h3 class="pt-0 mt-1 mb-3" data-toc-skip>Multi-Robot System</h3><div class="text-muted small"><p> Industrial automation is undergoing significant changes due to technological advances. Although the application of robotic systems in assembly lines is a reality, civil construction has been more r...</p></div></div></a></div><div class="card"> <a href="/posts/bbot-project/"><div class="card-body"> <em class="timeago small" date="2021-12-10 12:00:00 +0800" >Dec 10, 2021</em><h3 class="pt-0 mt-1 mb-3" data-toc-skip>Bbot - Balancing Robot</h3><div class="text-muted small"><p> Bbot or Balancing Robot, is a self-balancing autonomous robot project. Our goal is to build a mobile robot operated via ROS Noetic capable of balancing and moving on two wheels. In addition, he mus...</p></div></div></a></div></div></div><div class="post-navigation d-flex justify-content-between"> <a href="/posts/droilt_project/" class="btn btn-outline-primary" prompt="Older"><p>DRoILT</p></a> <a href="/posts/adam/" class="btn btn-outline-primary" prompt="Newer"><p>ADAM humanoid</p></a></div></div></div></div><footer class="d-flex w-100 justify-content-center"><div class="d-flex justify-content-between align-items-center text-muted"><div class="footer-left"><p class="mb-0"> © 2025 <a href="https://github.com/MatheusFranca-dev">Matheus Henrique Nunes França</a>. <span data-toggle="tooltip" data-placement="top" title="Except where otherwise noted, the blog posts on this site are licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) License by the author.">Some rights reserved.</span></p></div><div class="footer-right"><p class="mb-0"> Powered by <a href="https://jekyllrb.com" target="_blank" rel="noopener">Jekyll</a> with <a href="https://github.com/cotes2020/jekyll-theme-chirpy" target="_blank" rel="noopener">Chirpy</a> theme.</p></div></div></footer></div><div id="search-result-wrapper" class="d-flex justify-content-center unloaded"><div class="col-12 col-sm-11 post-content"><div id="search-hints"></div><div id="search-results" class="d-flex flex-wrap justify-content-center text-muted mt-3"></div></div></div></div><script src="https://cdn.jsdelivr.net/npm/mermaid@8/dist/mermaid.min.js"></script> <script> $(function() { function updateMermaid(event) { if (event.source === window && event.data && event.data.direction === ModeToggle.ID) { const mode = event.data.message; if (typeof mermaid === "undefined") { return; } let expectedTheme = (mode === ModeToggle.DARK_MODE? "dark" : "default"); let config = { theme: expectedTheme }; /* Re-render the SVG › <https://github.com/mermaid-js/mermaid/issues/311#issuecomment-332557344> */ $(".mermaid").each(function() { let svgCode = $(this).prev().children().html(); $(this).removeAttr("data-processed"); $(this).html(svgCode); }); mermaid.initialize(config); mermaid.init(undefined, ".mermaid"); } } let initTheme = "default"; if ($("html[data-mode=dark]").length > 0 || ($("html[data-mode]").length == 0 && window.matchMedia("(prefers-color-scheme: dark)").matches ) ) { initTheme = "dark"; } let mermaidConf = { theme: initTheme /* <default|dark|forest|neutral> */ }; /* Markdown converts to HTML */ $("pre").has("code.language-mermaid").each(function() { let svgCode = $(this).children().html(); $(this).addClass("unloaded"); $(this).after(`<div class=\"mermaid\">${svgCode}</div>`); }); mermaid.initialize(mermaidConf); window.addEventListener("message", updateMermaid); }); </script><div id="mask"></div><a id="back-to-top" href="#" aria-label="back-to-top" class="btn btn-lg btn-box-shadow" role="button"> <i class="fas fa-angle-up"></i> </a> <script src="https://cdn.jsdelivr.net/npm/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"></script> <script> SimpleJekyllSearch({ searchInput: document.getElementById('search-input'), resultsContainer: document.getElementById('search-results'), json: '/assets/js/data/search.json', searchResultTemplate: '<div class="pl-1 pr-1 pl-sm-2 pr-sm-2 pl-lg-4 pr-lg-4 pl-xl-0 pr-xl-0"> <a href="{url}">{title}</a><div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1"> {categories} {tags}</div><p>{snippet}</p></div>', noResultsText: '<p class="mt-5">Oops! No result founds.</p>', templateMiddleware: function(prop, value, template) { if (prop === 'categories') { if (value === '') { return `${value}`; } else { return `<div class="mr-sm-4"><i class="far fa-folder fa-fw"></i>${value}</div>`; } } if (prop === 'tags') { if (value === '') { return `${value}`; } else { return `<div><i class="fa fa-tag fa-fw"></i>${value}</div>`; } } } }); </script> <script src="https://cdn.jsdelivr.net/combine/npm/lozad/dist/lozad.min.js,npm/magnific-popup@1/dist/jquery.magnific-popup.min.js,npm/clipboard@2/dist/clipboard.min.js"></script> <script defer src="/assets/js/dist/post.min.js"></script> <script> /* see: <https://docs.mathjax.org/en/latest/options/input/tex.html#tex-options> */ MathJax = { tex: { inlineMath: [ /* start/end delimiter pairs for in-line math */ ['$','$'], ['\\(','\\)'] ], displayMath: [ /* start/end delimiter pairs for display math */ ['$$', '$$'], ['\\[', '\\]'] ] } }; </script> <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script> <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"> </script> <script src="https://cdn.jsdelivr.net/combine/npm/popper.js@1.16.1,npm/bootstrap@4/dist/js/bootstrap.min.js"></script> <script defer src="/app.js"></script> <script defer src="https://www.googletagmanager.com/gtag/js?id=G-JSPBGFZ14E"></script> <script> document.addEventListener("DOMContentLoaded", function(event) { window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-JSPBGFZ14E'); }); </script>
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Warthog | Matheus França</title><meta name="description" content="Autonomous heavy-duty mobile robot navigation platform simulated in Gazebo and controlled via ROS."><link rel="canonical" href="https://matheusfranca-dev.github.io/posts/warthog_project/"><!-- Open Graph / Facebook --><meta property="og:type" content="article"><meta property="og:url" content="https://matheusfranca-dev.github.io/posts/warthog_project/"><meta property="og:title" content="Warthog | Matheus França"><meta property="og:description" content="Autonomous heavy-duty mobile robot navigation platform simulated in Gazebo and controlled via ROS."><meta property="og:image" content="https://matheusfranca-dev.github.io/assets/img/warthog/WarthogGallery.jpg"><meta property="article:published_time" content="2021-04-10T10:00:00.000Z"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://matheusfranca-dev.github.io/posts/warthog_project/"><meta property="twitter:title" content="Warthog | Matheus França"><meta property="twitter:description" content="Autonomous heavy-duty mobile robot navigation platform simulated in Gazebo and controlled via ROS."><meta property="twitter:image" content="https://matheusfranca-dev.github.io/assets/img/warthog/WarthogGallery.jpg"><link rel="alternate" type="application/rss+xml" title="Matheus França" href="/rss.xml"><!-- Favicons --><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="manifest" href="/site.webmanifest"><link rel="shortcut icon" href="/favicon.ico"><meta name="theme-color" content="#f8fafc"><!-- Google Fonts Inter & JetBrains Mono --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><!-- Zero-Flash Theme Script --><script>
+      (function () {
+        const storedTheme = localStorage.getItem('theme');
+        const theme = storedTheme || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/about.KK-k2fag.css">
+<link rel="stylesheet" href="/_astro/_slug_.DBN2R435.css">
+<link rel="stylesheet" href="/_astro/_slug_.DQxDxFsF.css"></head> <body> <div class="app-wrapper"> <aside class="sidebar-desktop" data-astro-cid-ssfzsv2f> <div class="sidebar-inner" data-astro-cid-ssfzsv2f> <!-- Profile Area --> <div class="profile-section" data-astro-cid-ssfzsv2f> <a href="/" class="avatar-link" aria-label="Go to homepage" data-astro-cid-ssfzsv2f> <img src="/assets/img/matheus_franca.jpeg" alt="Matheus França" class="profile-avatar" width="112" height="112" data-astro-cid-ssfzsv2f> </a> <h2 class="profile-name" data-astro-cid-ssfzsv2f> <a href="/" data-astro-cid-ssfzsv2f>Matheus França</a> </h2> <p class="profile-tagline" data-astro-cid-ssfzsv2f>
+Robotics Engineer - Decision-Making &amp; Autonomous Systems
+</p> </div> <!-- Instant Search Trigger --> <button id="search-trigger-btn" class="search-trigger-btn" aria-label="Search portfolio" type="button" title="Search (Ctrl+K or /)" data-astro-cid-ssfzsv2f> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-ssfzsv2f> <circle cx="11" cy="11" r="8" data-astro-cid-ssfzsv2f></circle> <line x1="21" y1="21" x2="16.65" y2="16.65" data-astro-cid-ssfzsv2f></line> </svg> <span class="search-btn-text" data-astro-cid-ssfzsv2f>Search...</span> <kbd class="search-shortcut" data-astro-cid-ssfzsv2f>⌘K</kbd> </button> <!-- Navigation --> <nav class="sidebar-nav" aria-label="Main Navigation" data-astro-cid-ssfzsv2f> <ul data-astro-cid-ssfzsv2f> <li class="nav-item" data-astro-cid-ssfzsv2f> <a href="/" class="nav-link" data-astro-cid-ssfzsv2f> <span class="nav-icon" data-astro-cid-ssfzsv2f> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-ssfzsv2f><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" data-astro-cid-ssfzsv2f></path><polyline points="9 22 9 12 15 12 15 22" data-astro-cid-ssfzsv2f></polyline></svg>      </span> <span class="nav-text" data-astro-cid-ssfzsv2f>HOME</span> </a> </li><li class="nav-item active" data-astro-cid-ssfzsv2f> <a href="/projects/" class="nav-link" data-astro-cid-ssfzsv2f> <span class="nav-icon" data-astro-cid-ssfzsv2f>  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-ssfzsv2f><rect x="3" y="11" width="18" height="10" rx="2" data-astro-cid-ssfzsv2f></rect><circle cx="12" cy="5" r="2" data-astro-cid-ssfzsv2f></circle><path d="M12 7v4" data-astro-cid-ssfzsv2f></path><line x1="8" y1="16" x2="8" y2="16" data-astro-cid-ssfzsv2f></line><line x1="16" y1="16" x2="16" y2="16" data-astro-cid-ssfzsv2f></line></svg>     </span> <span class="nav-text" data-astro-cid-ssfzsv2f>PROJECTS</span> </a> </li><li class="nav-item" data-astro-cid-ssfzsv2f> <a href="/articles/" class="nav-link" data-astro-cid-ssfzsv2f> <span class="nav-icon" data-astro-cid-ssfzsv2f>   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-ssfzsv2f><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" data-astro-cid-ssfzsv2f></path><path d="M18 14h-8" data-astro-cid-ssfzsv2f></path><path d="M15 18h-5" data-astro-cid-ssfzsv2f></path><path d="M10 6h8v4h-8V6Z" data-astro-cid-ssfzsv2f></path></svg>    </span> <span class="nav-text" data-astro-cid-ssfzsv2f>ARTICLES</span> </a> </li><li class="nav-item" data-astro-cid-ssfzsv2f> <a href="/education/" class="nav-link" data-astro-cid-ssfzsv2f> <span class="nav-icon" data-astro-cid-ssfzsv2f>    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-ssfzsv2f><path d="M22 10v6M2 10l10-5 10 5-10 5z" data-astro-cid-ssfzsv2f></path><path d="M6 12v5c3 3 9 3 12 0v-5" data-astro-cid-ssfzsv2f></path></svg>   </span> <span class="nav-text" data-astro-cid-ssfzsv2f>EDUCATION</span> </a> </li><li class="nav-item" data-astro-cid-ssfzsv2f> <a href="/professional/" class="nav-link" data-astro-cid-ssfzsv2f> <span class="nav-icon" data-astro-cid-ssfzsv2f>     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-ssfzsv2f><rect x="2" y="7" width="20" height="14" rx="2" ry="2" data-astro-cid-ssfzsv2f></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" data-astro-cid-ssfzsv2f></path></svg>  </span> <span class="nav-text" data-astro-cid-ssfzsv2f>PROFESSIONAL</span> </a> </li><li class="nav-item" data-astro-cid-ssfzsv2f> <a href="/publications/" class="nav-link" data-astro-cid-ssfzsv2f> <span class="nav-icon" data-astro-cid-ssfzsv2f>      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-ssfzsv2f><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" data-astro-cid-ssfzsv2f></path><polyline points="14 2 14 8 20 8" data-astro-cid-ssfzsv2f></polyline><line x1="16" y1="13" x2="8" y2="13" data-astro-cid-ssfzsv2f></line><line x1="16" y1="17" x2="8" y2="17" data-astro-cid-ssfzsv2f></line><polyline points="10 9 9 9 8 9" data-astro-cid-ssfzsv2f></polyline></svg> </span> <span class="nav-text" data-astro-cid-ssfzsv2f>PUBLICATIONS</span> </a> </li> </ul> </nav> <!-- Bottom Footer Area --> <div class="sidebar-footer" data-astro-cid-ssfzsv2f> <div class="social-wrapper" data-astro-cid-ssfzsv2f> <div class="social-links-container" data-astro-cid-zamss57n> <a href="https://github.com/MatheusFranca-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="social-icon-btn" data-astro-cid-zamss57n> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-zamss57n> <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" data-astro-cid-zamss57n></path> </svg> </a> <a href="https://www.linkedin.com/in/matheus-frança-b62044150" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="social-icon-btn" data-astro-cid-zamss57n> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-zamss57n> <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" data-astro-cid-zamss57n></path> <rect x="2" y="9" width="4" height="12" data-astro-cid-zamss57n></rect> <circle cx="4" cy="4" r="2" data-astro-cid-zamss57n></circle> </svg> </a> <a href="mailto:br_matheus@hotmail.com" aria-label="Send Email" class="social-icon-btn" data-astro-cid-zamss57n> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-zamss57n> <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" data-astro-cid-zamss57n></path> <polyline points="22,6 12,13 2,6" data-astro-cid-zamss57n></polyline> </svg> </a> <a href="/cv/" aria-label="Curriculum Vitae (EN)" class="social-text-btn" data-astro-cid-zamss57n>
+CV (EN)
+</a> </div>  </div> <div class="theme-wrapper" data-astro-cid-ssfzsv2f> <button class="theme-toggle-btn" aria-label="Toggle dark/light theme" type="button" title="Toggle theme" data-astro-cid-x3pjskd3> <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-x3pjskd3> <circle cx="12" cy="12" r="5" data-astro-cid-x3pjskd3></circle> <line x1="12" y1="1" x2="12" y2="3" data-astro-cid-x3pjskd3></line> <line x1="12" y1="21" x2="12" y2="23" data-astro-cid-x3pjskd3></line> <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" data-astro-cid-x3pjskd3></line> <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" data-astro-cid-x3pjskd3></line> <line x1="1" y1="12" x2="3" y2="12" data-astro-cid-x3pjskd3></line> <line x1="21" y1="12" x2="23" y2="12" data-astro-cid-x3pjskd3></line> <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" data-astro-cid-x3pjskd3></line> <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" data-astro-cid-x3pjskd3></line> </svg> <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-x3pjskd3> <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-x3pjskd3></path> </svg> </button>  <script>
+  function initTheme() {
+    const stored = localStorage.getItem('theme');
+    const activeTheme = stored || 'light';
+    document.documentElement.setAttribute('data-theme', activeTheme);
+  }
+
+  function bindThemeToggles() {
+    const btns = document.querySelectorAll('.theme-toggle-btn');
+    btns.forEach((btn) => {
+      // Remove old listeners by replacing or assigning onclick
+      btn.onclick = () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+    });
+  }
+
+  initTheme();
+  bindThemeToggles();
+  document.addEventListener('astro:after-swap', () => {
+    initTheme();
+    bindThemeToggles();
+  });
+</script> </div> </div> </div> </aside>  <div style="flex: 1; display: flex; flex-direction: column; min-width: 0;"> <header class="mobile-header" data-astro-cid-37bvxqo4> <div class="mobile-header-left" data-astro-cid-37bvxqo4> <a href="/" class="mobile-brand" data-astro-cid-37bvxqo4> <img src="/assets/img/matheus_franca.jpeg" alt="Matheus" class="mobile-avatar" width="36" height="36" data-astro-cid-37bvxqo4> <span class="mobile-title" data-astro-cid-37bvxqo4>Matheus França</span> </a> </div> <div class="mobile-header-right" data-astro-cid-37bvxqo4> <button class="mobile-search-btn search-trigger-btn" aria-label="Search" type="button" title="Search" data-astro-cid-37bvxqo4> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-37bvxqo4> <circle cx="11" cy="11" r="8" data-astro-cid-37bvxqo4></circle> <line x1="21" y1="21" x2="16.65" y2="16.65" data-astro-cid-37bvxqo4></line> </svg> </button> <button class="theme-toggle-btn" aria-label="Toggle dark/light theme" type="button" title="Toggle theme" data-astro-cid-x3pjskd3> <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-x3pjskd3> <circle cx="12" cy="12" r="5" data-astro-cid-x3pjskd3></circle> <line x1="12" y1="1" x2="12" y2="3" data-astro-cid-x3pjskd3></line> <line x1="12" y1="21" x2="12" y2="23" data-astro-cid-x3pjskd3></line> <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" data-astro-cid-x3pjskd3></line> <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" data-astro-cid-x3pjskd3></line> <line x1="1" y1="12" x2="3" y2="12" data-astro-cid-x3pjskd3></line> <line x1="21" y1="12" x2="23" y2="12" data-astro-cid-x3pjskd3></line> <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" data-astro-cid-x3pjskd3></line> <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" data-astro-cid-x3pjskd3></line> </svg> <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-x3pjskd3> <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" data-astro-cid-x3pjskd3></path> </svg> </button>  <script>
+  function initTheme() {
+    const stored = localStorage.getItem('theme');
+    const activeTheme = stored || 'light';
+    document.documentElement.setAttribute('data-theme', activeTheme);
+  }
+
+  function bindThemeToggles() {
+    const btns = document.querySelectorAll('.theme-toggle-btn');
+    btns.forEach((btn) => {
+      // Remove old listeners by replacing or assigning onclick
+      btn.onclick = () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+    });
+  }
+
+  initTheme();
+  bindThemeToggles();
+  document.addEventListener('astro:after-swap', () => {
+    initTheme();
+    bindThemeToggles();
+  });
+</script> <button id="mobile-menu-btn" aria-controls="mobile-drawer" aria-expanded="false" class="mobile-menu-toggle" aria-label="Toggle navigation menu" type="button" data-astro-cid-37bvxqo4> <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-37bvxqo4> <line x1="3" y1="12" x2="21" y2="12" data-astro-cid-37bvxqo4></line> <line x1="3" y1="6" x2="21" y2="6" data-astro-cid-37bvxqo4></line> <line x1="3" y1="18" x2="21" y2="18" data-astro-cid-37bvxqo4></line> </svg> <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;" data-astro-cid-37bvxqo4> <line x1="18" y1="6" x2="6" y2="18" data-astro-cid-37bvxqo4></line> <line x1="6" y1="6" x2="18" y2="18" data-astro-cid-37bvxqo4></line> </svg> </button> </div> </header> <div id="mobile-drawer" class="mobile-drawer" style="display: none;" data-astro-cid-37bvxqo4> <nav class="mobile-nav" data-astro-cid-37bvxqo4> <ul data-astro-cid-37bvxqo4> <li class data-astro-cid-37bvxqo4> <a href="/" class="mobile-nav-link" data-astro-cid-37bvxqo4>HOME</a> </li><li class="active" data-astro-cid-37bvxqo4> <a href="/projects/" class="mobile-nav-link" data-astro-cid-37bvxqo4>PROJECTS</a> </li><li class data-astro-cid-37bvxqo4> <a href="/articles/" class="mobile-nav-link" data-astro-cid-37bvxqo4>ARTICLES</a> </li><li class data-astro-cid-37bvxqo4> <a href="/education/" class="mobile-nav-link" data-astro-cid-37bvxqo4>EDUCATION</a> </li><li class data-astro-cid-37bvxqo4> <a href="/professional/" class="mobile-nav-link" data-astro-cid-37bvxqo4>PROFESSIONAL</a> </li><li class data-astro-cid-37bvxqo4> <a href="/publications/" class="mobile-nav-link" data-astro-cid-37bvxqo4>PUBLICATIONS</a> </li> </ul> </nav> <div class="mobile-drawer-footer" data-astro-cid-37bvxqo4> <div class="social-links-container" data-astro-cid-zamss57n> <a href="https://github.com/MatheusFranca-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="social-icon-btn" data-astro-cid-zamss57n> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-zamss57n> <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" data-astro-cid-zamss57n></path> </svg> </a> <a href="https://www.linkedin.com/in/matheus-frança-b62044150" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="social-icon-btn" data-astro-cid-zamss57n> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-zamss57n> <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" data-astro-cid-zamss57n></path> <rect x="2" y="9" width="4" height="12" data-astro-cid-zamss57n></rect> <circle cx="4" cy="4" r="2" data-astro-cid-zamss57n></circle> </svg> </a> <a href="mailto:br_matheus@hotmail.com" aria-label="Send Email" class="social-icon-btn" data-astro-cid-zamss57n> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-zamss57n> <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" data-astro-cid-zamss57n></path> <polyline points="22,6 12,13 2,6" data-astro-cid-zamss57n></polyline> </svg> </a> <a href="/cv/" aria-label="Curriculum Vitae (EN)" class="social-text-btn" data-astro-cid-zamss57n>
+CV (EN)
+</a> </div>  </div> </div>  <script>
+  function setupMobileMenu() {
+    const btn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (!btn || !drawer) return;
+
+    const hamburgerIcon = btn.querySelector('.hamburger-icon');
+    const closeIcon = btn.querySelector('.close-icon');
+
+    btn.addEventListener('click', () => {
+      const isOpen = drawer.style.display !== 'none';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      drawer.style.display = isOpen ? 'none' : 'flex';
+      hamburgerIcon.style.display = isOpen ? 'block' : 'none';
+      closeIcon.style.display = isOpen ? 'none' : 'block';
+    });
+  }
+  setupMobileMenu();
+  document.addEventListener('astro:after-swap', setupMobileMenu);
+</script> <main id="main-content" class="main-content"> <div class="content-container">  <div class="notion-toc-container" id="notion-toc" aria-label="Table of Contents" data-astro-cid-5n5aj55y> <!-- 1. Minimized Notion Dash Bars --> <button class="notion-toc-trigger" id="notion-toc-trigger" aria-expanded="false" aria-label="Toggle Table of Contents" type="button" data-astro-cid-5n5aj55y> <div class="notion-ticks-track" id="notion-ticks-track" data-astro-cid-5n5aj55y> <!-- Generated dynamically: small horizontal lines --> </div> </button> <!-- 2. Expanded Floating Popover Card --> <div class="notion-toc-popover" id="notion-toc-popover" role="dialog" aria-label="Table of Contents" data-astro-cid-5n5aj55y> <div class="notion-toc-header" data-astro-cid-5n5aj55y> <div class="notion-toc-header-left" data-astro-cid-5n5aj55y> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-5n5aj55y> <line x1="8" y1="6" x2="21" y2="6" data-astro-cid-5n5aj55y></line> <line x1="8" y1="12" x2="21" y2="12" data-astro-cid-5n5aj55y></line> <line x1="8" y1="18" x2="21" y2="18" data-astro-cid-5n5aj55y></line> <line x1="3" y1="6" x2="3.01" y2="6" data-astro-cid-5n5aj55y></line> <line x1="3" y1="12" x2="3.01" y2="12" data-astro-cid-5n5aj55y></line> <line x1="3" y1="18" x2="3.01" y2="18" data-astro-cid-5n5aj55y></line> </svg> <span class="notion-toc-title" data-astro-cid-5n5aj55y>PROJECT SECTIONS</span> </div> </div> <ul class="notion-toc-list" id="notion-toc-list" data-astro-cid-5n5aj55y> <!-- Populated dynamically with clickable links --> </ul> </div> </div> <!-- Standalone Floating Back to Top Button --> <button class="floating-back-to-top" id="floating-back-to-top" type="button" aria-label="Scroll to top of article" title="Scroll to top of article" data-astro-cid-5n5aj55y> <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-5n5aj55y> <path d="M18 15l-6-6-6 6" data-astro-cid-5n5aj55y></path> </svg> <span data-astro-cid-5n5aj55y>Top</span> </button>  <script>
+  function initNotionTOC() {
+    const container = document.getElementById('notion-toc');
+    const trigger = document.getElementById('notion-toc-trigger');
+    const ticksTrack = document.getElementById('notion-ticks-track');
+    const popoverList = document.getElementById('notion-toc-list');
+    const floatingTopBtn = document.getElementById('floating-back-to-top');
+    const content = document.querySelector('.markdown-content');
+
+    if (!container || !ticksTrack || !popoverList || !content) return;
+
+    // Reset
+    ticksTrack.innerHTML = '';
+    popoverList.innerHTML = '';
+
+    const headings = content.querySelectorAll('h2, h3');
+    if (headings.length === 0) {
+      container.style.display = 'none';
+      return;
+    }
+
+    function slugify(text) {
+      return text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '');
+    }
+
+    const entries = [];
+    let passedReferences = false;
+
+    // 1. Add Title Entry (scrolls to top of article)
+    const pageTitleEl = document.querySelector('h1.article-title, h1.post-title, h1') || content;
+    const articleTitleText = pageTitleEl?.textContent?.trim() || 'Top of article';
+
+    const topTick = document.createElement('span');
+    topTick.className = 'notion-tick level-top active';
+    topTick.dataset.targetId = 'top';
+    topTick.title = articleTitleText;
+    ticksTrack.appendChild(topTick);
+
+    const topLi = document.createElement('li');
+    topLi.className = 'notion-toc-item level-top';
+
+    const topLink = document.createElement('a');
+    topLink.href = '#top';
+    topLink.className = 'notion-toc-link level-top active';
+    topLink.dataset.targetId = 'top';
+    topLink.title = articleTitleText;
+
+    const topIcon = document.createElement('span');
+    topIcon.className = 'notion-link-icon';
+    topIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>`;
+
+    const topLabel = document.createElement('span');
+    topLabel.className = 'notion-link-text';
+    topLabel.textContent = articleTitleText;
+
+    topLink.appendChild(topIcon);
+    topLink.appendChild(topLabel);
+    topLi.appendChild(topLink);
+    popoverList.appendChild(topLi);
+
+    entries.push({ id: 'top', tick: topTick, link: topLink, el: pageTitleEl });
+
+    // 2. Add Heading entries
+    headings.forEach((h, index) => {
+      if (!h.id) {
+        h.id = slugify(h.textContent || '') || `section-${index}`;
+      }
+
+      const headingText = h.textContent?.trim() || '';
+      if (headingText === 'Author' || headingText === '' || headingText.length > 90 || h.hasAttribute('data-toc-ignore')) return;
+
+      const isRefSection = h.id.includes('reference') || headingText.toLowerCase().includes('references');
+
+      // Ignore subheadings under references section
+      if (passedReferences && h.tagName.toLowerCase() === 'h3') {
+        return;
+      }
+
+      if (isRefSection) {
+        passedReferences = true;
+      }
+
+      const level = h.tagName.toLowerCase();
+
+      // Create minimized dash
+      const tick = document.createElement('span');
+      tick.className = `notion-tick level-${level}`;
+      tick.dataset.targetId = h.id;
+      tick.title = headingText;
+      ticksTrack.appendChild(tick);
+
+      // Create popover link item
+      const li = document.createElement('li');
+      li.className = `notion-toc-item level-${level}`;
+
+      const a = document.createElement('a');
+      a.href = `#${h.id}`;
+      a.className = 'notion-toc-link';
+      a.dataset.targetId = h.id;
+
+      const dot = document.createElement('span');
+      dot.className = 'notion-link-dot';
+
+      const label = document.createElement('span');
+      label.textContent = headingText;
+
+      a.appendChild(dot);
+      a.appendChild(label);
+      li.appendChild(a);
+      popoverList.appendChild(li);
+
+      entries.push({ id: h.id, tick, link: a, el: h });
+    });
+
+    if (entries.length > 1) {
+      container.style.display = 'block';
+    } else {
+      container.style.display = 'none';
+      return;
+    }
+
+    // IntersectionObserver for tracking active section
+    let activeId = 'top';
+
+    const observer = new IntersectionObserver((observerEntries) => {
+      observerEntries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          activeId = entry.target.id || (entry.target === pageTitleEl ? 'top' : activeId);
+          updateActive();
+        }
+      });
+    }, {
+      rootMargin: '-10% 0px -65% 0px',
+      threshold: 0
+    });
+
+    // Observe headings and document scroll position
+    entries.forEach(({ el }) => {
+      if (el) observer.observe(el);
+    });
+
+    // Check scroll position for floating Top button and active section
+    function handleScroll() {
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      if (scrollY > 200) {
+        floatingTopBtn?.classList.add('is-visible');
+      } else {
+        floatingTopBtn?.classList.remove('is-visible');
+      }
+
+      if (scrollY < 180) {
+        activeId = 'top';
+        updateActive();
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    function updateActive() {
+      entries.forEach(({ id, tick, link }) => {
+        const isCurrent = (id === activeId);
+        tick.classList.toggle('active', isCurrent);
+        link.classList.toggle('active', isCurrent);
+      });
+    }
+
+    updateActive();
+
+    // Scroll to Top action handler
+    function scrollToTop(e) {
+      if (e) e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.pushState(null, '', window.location.pathname);
+      container.classList.remove('is-open');
+      trigger?.setAttribute('aria-expanded', 'false');
+      activeId = 'top';
+      updateActive();
+    }
+
+    floatingTopBtn?.addEventListener('click', scrollToTop);
+    topLink?.addEventListener('click', scrollToTop);
+
+    // Touch click support for mobile
+    trigger?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = container.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!container.contains(e.target)) {
+        container.classList.remove('is-open');
+        trigger?.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Smooth scroll navigation on link click
+    popoverList.querySelectorAll('.notion-toc-link:not(.level-top)').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.dataset.targetId;
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.pushState(null, '', `#${targetId}`);
+          container.classList.remove('is-open');
+          trigger?.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNotionTOC);
+  } else {
+    initNotionTOC();
+  }
+  document.addEventListener('astro:page-load', initNotionTOC);
+  document.addEventListener('astro:after-swap', initNotionTOC);
+</script> <div id="figure-focus-modal" class="fig-focus-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-label="Figure Focus Mode" data-astro-cid-gk4udbi5> <div class="fig-focus-dialog glass-card" data-astro-cid-gk4udbi5> <div class="fig-focus-header" data-astro-cid-gk4udbi5> <div class="fig-focus-header-left" data-astro-cid-gk4udbi5> <span class="fig-focus-badge" id="fig-focus-badge" data-astro-cid-gk4udbi5>FIGURE FOCUS</span> <span class="fig-focus-hint" id="fig-focus-hint" data-astro-cid-gk4udbi5>Wheel / pinch to zoom &bull; Drag to pan</span> </div> <div class="fig-focus-toolbar" data-astro-cid-gk4udbi5> <button id="btn-zoom-out" class="fig-tool-btn" aria-label="Zoom out (-)" title="Zoom out (-)" type="button" data-astro-cid-gk4udbi5> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-gk4udbi5> <circle cx="11" cy="11" r="8" data-astro-cid-gk4udbi5></circle> <line x1="21" y1="21" x2="16.65" y2="16.65" data-astro-cid-gk4udbi5></line> <line x1="8" y1="11" x2="14" y2="11" data-astro-cid-gk4udbi5></line> </svg> </button> <button id="btn-zoom-reset" class="fig-tool-btn fig-zoom-display" aria-label="Reset zoom (0)" title="Reset zoom (0)" type="button" data-astro-cid-gk4udbi5> <span id="fig-zoom-val" data-astro-cid-gk4udbi5>100%</span> </button> <button id="btn-zoom-in" class="fig-tool-btn" aria-label="Zoom in (+)" title="Zoom in (+)" type="button" data-astro-cid-gk4udbi5> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-gk4udbi5> <circle cx="11" cy="11" r="8" data-astro-cid-gk4udbi5></circle> <line x1="21" y1="21" x2="16.65" y2="16.65" data-astro-cid-gk4udbi5></line> <line x1="11" y1="8" x2="11" y2="14" data-astro-cid-gk4udbi5></line> <line x1="8" y1="11" x2="14" y2="11" data-astro-cid-gk4udbi5></line> </svg> </button> <button id="btn-close-figure-focus" class="fig-close-btn" aria-label="Close figure focus (Esc)" title="Close (Esc)" type="button" data-astro-cid-gk4udbi5>&times;</button> </div> </div> <div class="fig-focus-image-box" id="fig-focus-image-box" data-astro-cid-gk4udbi5> <img id="fig-focus-img" alt="Figure Focus Mode" class="fig-focus-render" draggable="false" data-astro-cid-gk4udbi5> </div> <div class="fig-focus-caption" id="fig-focus-caption" data-astro-cid-gk4udbi5>
+Figure concept explanation.
+</div> </div> </div>  <script>
+  function initFigureFocus() {
+    const modal = document.getElementById('figure-focus-modal');
+    if (!modal) return;
+
+    const imgEl = modal.querySelector('#fig-focus-img');
+    const capEl = modal.querySelector('#fig-focus-caption');
+    const imageBox = modal.querySelector('#fig-focus-image-box');
+    const closeBtn = modal.querySelector('#btn-close-figure-focus');
+    const btnZoomIn = modal.querySelector('#btn-zoom-in');
+    const btnZoomOut = modal.querySelector('#btn-zoom-out');
+    const btnZoomReset = modal.querySelector('#btn-zoom-reset');
+    const zoomVal = modal.querySelector('#fig-zoom-val');
+
+    // Zoom & Pan state
+    let scale = 1.0;
+    let translateX = 0;
+    let translateY = 0;
+    const MIN_SCALE = 1.0;
+    const MAX_SCALE = 5.0;
+    const SCALE_STEP = 0.35;
+
+    // Drag state
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    // Touch pinch state
+    let initialPinchDist = 0;
+    let initialScale = 1.0;
+    let startTouchX = 0;
+    let startTouchY = 0;
+
+    function updateControls() {
+      if (zoomVal) {
+        zoomVal.textContent = `${Math.round(scale * 100)}%`;
+      }
+      if (btnZoomOut) {
+        btnZoomOut.disabled = scale <= MIN_SCALE + 0.01;
+      }
+      if (btnZoomIn) {
+        btnZoomIn.disabled = scale >= MAX_SCALE - 0.01;
+      }
+      if (imageBox) {
+        if (scale > 1.0) {
+          imageBox.style.cursor = isDragging ? 'grabbing' : 'grab';
+        } else {
+          imageBox.style.cursor = 'zoom-in';
+        }
+      }
+    }
+
+    function clampTranslation() {
+      if (!imageBox || scale <= 1.0) {
+        translateX = 0;
+        translateY = 0;
+        return;
+      }
+      const maxPanX = Math.max(0, ((imageBox.clientWidth * scale) - imageBox.clientWidth) / 2 + 40);
+      const maxPanY = Math.max(0, ((imageBox.clientHeight * scale) - imageBox.clientHeight) / 2 + 40);
+      translateX = Math.max(-maxPanX, Math.min(maxPanX, translateX));
+      translateY = Math.max(-maxPanY, Math.min(maxPanY, translateY));
+    }
+
+    function applyTransform(animated = true) {
+      if (!imgEl) return;
+      imgEl.style.transition = animated ? 'transform 0.15s ease-out' : 'none';
+      imgEl.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+      updateControls();
+    }
+
+    function setZoom(newScale, focalX, focalY, animated = true) {
+      const clampedScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, newScale));
+      if (clampedScale === MIN_SCALE) {
+        scale = MIN_SCALE;
+        translateX = 0;
+        translateY = 0;
+      } else {
+        if (focalX !== undefined && focalY !== undefined && scale > 0) {
+          const ratio = clampedScale / scale;
+          translateX = focalX - (focalX - translateX) * ratio;
+          translateY = focalY - (focalY - translateY) * ratio;
+        }
+        scale = clampedScale;
+        clampTranslation();
+      }
+      applyTransform(animated);
+    }
+
+    function resetZoom() {
+      setZoom(1.0, 0, 0, true);
+    }
+
+    function zoomIn() {
+      setZoom(scale + SCALE_STEP, 0, 0, true);
+    }
+
+    function zoomOut() {
+      setZoom(scale - SCALE_STEP, 0, 0, true);
+    }
+
+    function openFocus(src, caption) {
+      if (!imgEl || !capEl) return;
+      imgEl.src = src;
+      capEl.textContent = caption || '';
+      resetZoom();
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    }
+
+    function closeFocus() {
+      modal.style.display = 'none';
+      if (imgEl) {
+        imgEl.src = '';
+      }
+      resetZoom();
+      document.body.style.overflow = '';
+    }
+
+    // Header Toolbar Actions
+    btnZoomIn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      zoomIn();
+    });
+
+    btnZoomOut?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      zoomOut();
+    });
+
+    btnZoomReset?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetZoom();
+    });
+
+    closeBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeFocus();
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeFocus();
+    });
+
+    // Mouse Wheel Zoom
+    imageBox?.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = imageBox.getBoundingClientRect();
+      const focalX = e.clientX - rect.left - rect.width / 2;
+      const focalY = e.clientY - rect.top - rect.height / 2;
+      const delta = e.deltaY < 0 ? SCALE_STEP : -SCALE_STEP;
+      setZoom(scale + delta, focalX, focalY, true);
+    }, { passive: false });
+
+    // Double Click to Zoom / Reset
+    imageBox?.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      if (scale > 1.0) {
+        resetZoom();
+      } else {
+        const rect = imageBox.getBoundingClientRect();
+        const focalX = e.clientX - rect.left - rect.width / 2;
+        const focalY = e.clientY - rect.top - rect.height / 2;
+        setZoom(2.2, focalX, focalY, true);
+      }
+    });
+
+    // Mouse Drag / Pan when Zoomed
+    imageBox?.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      if (scale > 1.0) {
+        isDragging = true;
+        startX = e.clientX - translateX;
+        startY = e.clientY - translateY;
+        imageBox.style.cursor = 'grabbing';
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      translateX = e.clientX - startX;
+      translateY = e.clientY - startY;
+      clampTranslation();
+      applyTransform(false);
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = false;
+        clampTranslation();
+        applyTransform(true);
+      }
+    });
+
+    // Touch Support (Pinch to Zoom & 1-Finger Pan)
+    imageBox?.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        initialPinchDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        initialScale = scale;
+      } else if (e.touches.length === 1 && scale > 1.0) {
+        isDragging = true;
+        startTouchX = e.touches[0].clientX - translateX;
+        startTouchY = e.touches[0].clientY - translateY;
+      }
+    }, { passive: true });
+
+    imageBox?.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && initialPinchDist > 0) {
+        e.preventDefault();
+        const dist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        const factor = dist / initialPinchDist;
+        setZoom(initialScale * factor, 0, 0, false);
+      } else if (e.touches.length === 1 && isDragging && scale > 1.0) {
+        e.preventDefault();
+        translateX = e.touches[0].clientX - startTouchX;
+        translateY = e.touches[0].clientY - startTouchY;
+        clampTranslation();
+        applyTransform(false);
+      }
+    }, { passive: false });
+
+    imageBox?.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) {
+        initialPinchDist = 0;
+      }
+      if (e.touches.length === 0) {
+        isDragging = false;
+        clampTranslation();
+        applyTransform(true);
+      }
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (modal.style.display === 'none') return;
+
+      if (e.key === 'Escape') {
+        closeFocus();
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        zoomIn();
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        zoomOut();
+      } else if (e.key === '0') {
+        e.preventDefault();
+        resetZoom();
+      } else if (scale > 1.0) {
+        const panStep = 40;
+        if (e.key === 'ArrowLeft') {
+          translateX += panStep;
+          clampTranslation();
+          applyTransform(true);
+        } else if (e.key === 'ArrowRight') {
+          translateX -= panStep;
+          clampTranslation();
+          applyTransform(true);
+        } else if (e.key === 'ArrowUp') {
+          translateY += panStep;
+          clampTranslation();
+          applyTransform(true);
+        } else if (e.key === 'ArrowDown') {
+          translateY -= panStep;
+          clampTranslation();
+          applyTransform(true);
+        }
+      }
+    });
+
+    // Attach click and keyboard listeners to figures and hero cover images
+    const figures = document.querySelectorAll('.markdown-content img, [data-focus-image]');
+    figures.forEach((fig) => {
+      if (fig.hasAttribute('data-fig-focus-attached')) return;
+      fig.setAttribute('data-fig-focus-attached', 'true');
+
+      fig.style.cursor = 'zoom-in';
+      if (!fig.getAttribute('title')) {
+        fig.title = 'Click to enlarge image';
+      }
+      if (!fig.hasAttribute('tabindex')) {
+        fig.setAttribute('tabindex', '0');
+        fig.setAttribute('role', 'button');
+      }
+
+      const triggerOpen = () => {
+        const figureParent = fig.closest('figure');
+        const figCaption = figureParent?.querySelector('figcaption');
+        const nextEm = fig.nextElementSibling;
+        const caption =
+          fig.getAttribute('data-caption') ||
+          figCaption?.textContent ||
+          (nextEm?.tagName === 'EM' ? nextEm.textContent : fig.alt);
+
+        const src = fig.getAttribute('data-focus-src') || fig.src;
+        openFocus(src, caption);
+      };
+
+      fig.addEventListener('click', triggerOpen);
+      fig.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerOpen();
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFigureFocus);
+  } else {
+    initFigureFocus();
+  }
+  document.addEventListener('astro:page-load', initFigureFocus);
+  document.addEventListener('astro:after-swap', initFigureFocus);
+</script> <article class="project-post" data-astro-cid-gysqo7gh> <!-- Breadcrumb / Back Link & Share Menu --> <div class="post-nav-top" data-astro-cid-gysqo7gh> <a href="/projects/" class="back-link" data-astro-cid-gysqo7gh> <span data-astro-cid-gysqo7gh>&larr;</span> Back to all projects
+</a> <div class="share-kebab-container" data-kebab-menu data-astro-cid-q6ytpusp> <button type="button" class="share-kebab-trigger" aria-label="Share post options" aria-haspopup="dialog" aria-expanded="false" title="Share Post" data-astro-cid-q6ytpusp> <!-- Three vertical dots matching screenshot --> <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-q6ytpusp> <circle cx="12" cy="5" r="2.2" data-astro-cid-q6ytpusp></circle> <circle cx="12" cy="12" r="2.2" data-astro-cid-q6ytpusp></circle> <circle cx="12" cy="19" r="2.2" data-astro-cid-q6ytpusp></circle> </svg> </button> <div class="share-kebab-dropdown" role="dialog" aria-modal="false" aria-label="Share Post" data-astro-cid-q6ytpusp> <div class="share-dropdown-title" data-astro-cid-q6ytpusp>Share Post</div> <div class="share-dropdown-buttons" data-astro-cid-q6ytpusp> <!-- Facebook circular button --> <a href="#" class="share-circle-btn share-circle-fb" data-share-action="facebook" title="Share on Facebook" aria-label="Share on Facebook" rel="noopener noreferrer" data-astro-cid-q6ytpusp> <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-q6ytpusp> <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" data-astro-cid-q6ytpusp></path> </svg> </a> <!-- X / Twitter circular button --> <a href="#" class="share-circle-btn share-circle-x" data-share-action="twitter" title="Share on X" aria-label="Share on X" rel="noopener noreferrer" data-astro-cid-q6ytpusp> <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-q6ytpusp> <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" data-astro-cid-q6ytpusp></path> </svg> </a> <!-- LinkedIn circular button --> <a href="#" class="share-circle-btn share-circle-in" data-share-action="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn" rel="noopener noreferrer" data-astro-cid-q6ytpusp> <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-q6ytpusp> <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z" data-astro-cid-q6ytpusp></path> </svg> </a> <!-- Copy Link circular button --> <button type="button" class="share-circle-btn share-circle-copy" data-share-action="copy" title="Copy Link" aria-label="Copy Link" data-astro-cid-q6ytpusp> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-q6ytpusp> <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" data-astro-cid-q6ytpusp></path> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" data-astro-cid-q6ytpusp></path> </svg> </button> </div> </div> </div> <script type="module">function c(){document.querySelectorAll("[data-kebab-menu]").forEach(o=>{if(o.hasAttribute("data-initialized"))return;o.setAttribute("data-initialized","true");const r=o.querySelector(".share-kebab-trigger"),s=o.querySelector(".share-kebab-dropdown");function d(){const e=document.querySelector('link[rel="canonical"]')?.getAttribute("href");return window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1"||window.location.protocol==="file:"||window.location.hostname.endsWith(".internal")||window.location.hostname.startsWith("192.168.")?e&&!e.includes("localhost")?e:"https://matheusfranca-dev.github.io"+window.location.pathname:e||window.location.href}function t(e){const n=e!==void 0?e:!s?.classList.contains("is-open");s?.classList.toggle("is-open",n),r?.setAttribute("aria-expanded",String(n))}r?.addEventListener("click",e=>{e.stopPropagation(),t()}),o.querySelectorAll("[data-share-action]").forEach(e=>{e.addEventListener("click",n=>{n.preventDefault(),n.stopPropagation();const a=e.getAttribute("data-share-action"),i=d(),l=document.title;a==="facebook"?(window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(i)}`,"_blank","noopener,noreferrer,width=600,height=500"),t(!1)):a==="twitter"?(window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(i)}&text=${encodeURIComponent(l)}`,"_blank","noopener,noreferrer,width=600,height=500"),t(!1)):a==="linkedin"?(navigator.clipboard?.writeText(i).catch(()=>{}),window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(i)}`,"_blank","noopener,noreferrer,width=600,height=500"),t(!1)):a==="copy"&&(navigator.clipboard.writeText(i).then(()=>{window.dispatchEvent(new CustomEvent("show-share-toast",{detail:{message:"Link copied to clipboard!"}}))}).catch(()=>{window.dispatchEvent(new CustomEvent("show-share-toast",{detail:{message:"Could not copy link"}}))}),t(!1))})}),document.addEventListener("click",e=>{o.contains(e.target)||t(!1)}),document.addEventListener("keydown",e=>{e.key==="Escape"&&s?.classList.contains("is-open")&&(t(!1),r?.focus())})})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",c):c();document.addEventListener("astro:page-load",c);</script>  </div> <!-- Header --> <header class="post-header" data-astro-cid-gysqo7gh> <!-- Project Authors Header Meta --> <div class="team-header-row" data-astro-cid-gysqo7gh> <div class="team-avatar-stack" data-astro-cid-gysqo7gh> <a href="https://www.linkedin.com/in/matheus-frança-b62044150" target="_blank" rel="noopener noreferrer" class="stack-avatar-link" title="Matheus França (Engineer)" style="z-index: 1;" data-astro-cid-gysqo7gh> <img src="/assets/img/matheus_franca.jpeg" alt="Matheus França" class="stack-avatar-img" width="40" height="40" data-astro-cid-gysqo7gh> </a> </div> <div class="team-header-info" data-astro-cid-gysqo7gh> <div class="team-names-list" data-astro-cid-gysqo7gh> <span class="team-member-entry" data-astro-cid-gysqo7gh> <a href="https://www.linkedin.com/in/matheus-frança-b62044150" target="_blank" rel="noopener noreferrer" class="team-author-link" data-astro-cid-gysqo7gh> Matheus França </a>  </span> </div> <div class="team-meta-line" data-astro-cid-gysqo7gh> <time datetime="2021-04-10T10:00:00.000Z" class="post-date" data-astro-cid-gysqo7gh>Apr 10, 2021</time> <span class="meta-dot" data-astro-cid-gysqo7gh>&middot;</span> <span class="reading-time" data-astro-cid-gysqo7gh>2 min read</span>  </div> </div> </div> <h1 class="post-title" data-astro-cid-gysqo7gh>Warthog</h1>   </header>  <div class="hero-image-wrapper" data-astro-cid-gysqo7gh> <img src="/assets/img/warthog/WarthogGallery.jpg" alt="Warthog" class="preview-hero-img" data-focus-image data-caption="Warthog" tabindex="0" role="button" aria-label="Enlarge cover image: Warthog" title="Click to enlarge cover image" data-astro-cid-gysqo7gh> </div> <!-- Post Body --> <div class="post-body markdown-content" data-astro-cid-gysqo7gh> <p>The idea of this project is to develop mobile robot techniques and autonomous navigation. For that, a mobile platform called Warthog was used, a robot manufactured by the company <a href="https://clearpathrobotics.com/warthog-unmanned-ground-vehicle-robot/">Clearpath Robotics</a>.</p>
+<h3 id="purpose-of-the-project">Purpose of the Project</h3>
+<p>For the movement of a mobile robot to be performed autonomously, it must be able to carry out, without the intervention of an external controller, the planning and execution of trajectories in the desired operating environment, the avoidance of obstacles and the location and mapping of environment, which is known as autonomous navigation. Autonomous navigation is essential for a robot to be able to perform a wide range of tasks, such as moving from one point to another in an unfamiliar environment.</p>
+<p>The project aims to use warthog robot for navigation, localization and mapping, to develop and train slam techniques. All this with ROS integration.</p>
+<h2 id="techniques-developed">Techniques developed</h2>
+<h3 id="navigation">Navigation</h3>
+<p>Navigation is responsible for carrying out the movement of the robot given an objective position.</p>
+<h3 id="perception">Perception:</h3>
+<p>The perception module is responsible for providing the robot with the ability to perceive the environment around it through data from on-board sensors.</p>
+<h3 id="planning">Planning:</h3>
+<p>Responsible for calculating collision-free routes.</p>
+<h3 id="mapping">Mapping:</h3>
+<p>From the images of the stereo camera, the area covered by the robot is mapped.</p>
+<h3 id="localization">Localization</h3>
+<p>The robot location is performed through visual odometry.</p>
+<div class="container"> <iframe class="responsive-iframe" src="https://www.youtube.com/embed/HzJX0vbLYgo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<h3 id="rtabmap">Rtabmap</h3>
+<p>I used a ROS package wrapper from RTAB-Map (Real-Time Appearance-Based Mapping), an RGB-D SLAM approach based on a global loop-closing detector with real-time constraints. This package can be used to generate 3D point clouds from the environment and/or to create a 2D occupancy grid map for navigation. Below you can see my experience with this package.</p>
+<p><img src="/assets/img/warthog/v1_rtabmap.png" alt="diagram">
+<em>Rtabmap with Warthog robot</em></p>
+<h2 id="code">Code</h2>
+<p>The project was all done in a simulation environment and all the code can be found in the repository following the <a href="https://github.com/MatheusFranca-dev/warthog_navigation">link</a>.</p>
+<h2 id="project-summary">Project Summary</h2>
+<ol>
+<li>Category: <font color="#fbb117">Mobile Robotics</font></li>
+<li>Start date: <font color="#fbb117">April/2021</font></li>
+<li>End date: <font color="#fbb117">April/2021</font></li>
+</ol> </div> <!-- Social Share Bar --> <div class="share-bar-wrapper" data-share-bar data-astro-cid-tqz2eraf> <hr class="share-divider" data-astro-cid-tqz2eraf> <div class="share-actions-row" data-astro-cid-tqz2eraf> <!-- Facebook --> <a href="#" class="share-circle-btn share-circle-fb" data-share-action="facebook" title="Share on Facebook" aria-label="Share on Facebook" rel="noopener noreferrer" data-astro-cid-tqz2eraf> <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-tqz2eraf> <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" data-astro-cid-tqz2eraf></path> </svg> </a> <!-- X / Twitter --> <a href="#" class="share-circle-btn share-circle-x" data-share-action="twitter" title="Share on X" aria-label="Share on X" rel="noopener noreferrer" data-astro-cid-tqz2eraf> <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-tqz2eraf> <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" data-astro-cid-tqz2eraf></path> </svg> </a> <!-- LinkedIn --> <a href="#" class="share-circle-btn share-circle-in" data-share-action="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn" rel="noopener noreferrer" data-astro-cid-tqz2eraf> <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-tqz2eraf> <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z" data-astro-cid-tqz2eraf></path> </svg> </a> <!-- Copy Link --> <button type="button" class="share-circle-btn share-circle-copy" data-share-action="copy" title="Copy Link" aria-label="Copy Link" data-astro-cid-tqz2eraf> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-tqz2eraf> <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" data-astro-cid-tqz2eraf></path> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" data-astro-cid-tqz2eraf></path> </svg> </button> </div> <hr class="share-divider" data-astro-cid-tqz2eraf> </div> <div class="share-toast" id="share-toast" role="status" aria-live="polite" data-astro-cid-tqz2eraf> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-tqz2eraf> <polyline points="20 6 9 17 4 12" data-astro-cid-tqz2eraf></polyline> </svg> <span id="share-toast-msg" data-astro-cid-tqz2eraf>Link copied to clipboard!</span> </div> <script type="module">function r(){document.querySelectorAll("[data-share-bar]").forEach(e=>{if(e.hasAttribute("data-initialized"))return;e.setAttribute("data-initialized","true");function o(){const t=document.querySelector('link[rel="canonical"]')?.getAttribute("href");return window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1"||window.location.protocol==="file:"||window.location.hostname.endsWith(".internal")||window.location.hostname.startsWith("192.168.")?t&&!t.includes("localhost")?t:"https://matheusfranca-dev.github.io"+window.location.pathname:t||window.location.href}e.querySelectorAll("[data-share-action]").forEach(t=>{t.addEventListener("click",l=>{l.preventDefault();const i=t.getAttribute("data-share-action"),n=o(),d=document.title;i==="facebook"?window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(n)}`,"_blank","noopener,noreferrer,width=600,height=500"):i==="twitter"?window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(n)}&text=${encodeURIComponent(d)}`,"_blank","noopener,noreferrer,width=600,height=500"):i==="linkedin"?(navigator.clipboard?.writeText(n).catch(()=>{}),window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(n)}`,"_blank","noopener,noreferrer,width=600,height=500")):i==="copy"&&navigator.clipboard.writeText(n).then(()=>{window.dispatchEvent(new CustomEvent("show-share-toast",{detail:{message:"Link copied to clipboard!"}}))}).catch(()=>{window.dispatchEvent(new CustomEvent("show-share-toast",{detail:{message:"Could not copy link"}}))})})})})}let s=null;function c(a){let e=document.getElementById("share-toast"),o=document.getElementById("share-toast-msg");e||(e=document.createElement("div"),e.id="share-toast",e.className="share-toast",e.innerHTML=`
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="share-toast-msg">Link copied to clipboard!</span>
+      `,document.body.appendChild(e),o=e.querySelector("#share-toast-msg")),o&&a.detail?.message&&(o.textContent=a.detail.message),s&&clearTimeout(s),e.classList.add("is-visible"),s=setTimeout(()=>{e?.classList.remove("is-visible")},2400)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",r):r();document.addEventListener("astro:page-load",r);window.addEventListener("show-share-toast",c);</script>  <!-- Recent Projects Section --> <section class="recent-posts-container" data-astro-cid-4wttb5qw> <div class="recent-posts-header" data-astro-cid-4wttb5qw> <h2 class="recent-posts-title" data-astro-cid-4wttb5qw>Recent Projects</h2> <a href="/projects/" class="recent-posts-see-all" data-astro-cid-4wttb5qw> See All <span data-astro-cid-4wttb5qw>&rarr;</span> </a> </div> <div class="recent-posts-grid" data-astro-cid-4wttb5qw> <article class="recent-card glass-card glass-card-interactive" data-astro-cid-4wttb5qw> <a href="/posts/ugv-decision-manager/" class="recent-card-img-link" tabindex="-1" data-astro-cid-4wttb5qw> <div class="recent-card-img-frame" data-astro-cid-4wttb5qw> <img src="/assets/img/ugv-decision-manager/ugv-bt.gif" alt="Autonomous UGV Decision-Making Framework" class="recent-card-img" loading="lazy" data-astro-cid-4wttb5qw> </div> </a> <div class="recent-card-body" data-astro-cid-4wttb5qw> <h3 class="recent-card-title" data-astro-cid-4wttb5qw> <a href="/posts/ugv-decision-manager/" class="title-link" data-astro-cid-4wttb5qw>Autonomous UGV Decision-Making Framework</a> </h3> <div class="recent-card-divider" data-astro-cid-4wttb5qw></div> <div class="recent-card-meta" data-astro-cid-4wttb5qw> <div class="meta-left" data-astro-cid-4wttb5qw> <span class="meta-date" data-astro-cid-4wttb5qw>Feb 15, 2026</span>  <span class="meta-dot" data-astro-cid-4wttb5qw>&middot;</span> <span class="meta-reading" data-astro-cid-4wttb5qw>4 min read</span>  </div> <div class="meta-stats" data-astro-cid-4wttb5qw> <span class="stat-item" title="Estimated reading" data-astro-cid-4wttb5qw> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-4wttb5qw><circle cx="12" cy="12" r="10" data-astro-cid-4wttb5qw></circle><polyline points="12 6 12 12 16 14" data-astro-cid-4wttb5qw></polyline></svg> </span> <span class="stat-item" title="Technical note" data-astro-cid-4wttb5qw> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-4wttb5qw><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" data-astro-cid-4wttb5qw></path></svg> </span> </div> </div> </div> </article><article class="recent-card glass-card glass-card-interactive" data-astro-cid-4wttb5qw> <a href="/posts/atomus-project/" class="recent-card-img-link" tabindex="-1" data-astro-cid-4wttb5qw> <div class="recent-card-img-frame" data-astro-cid-4wttb5qw> <img src="/assets/img/atomus/atomus-tb.png" alt="Atomus: Humanoid Robotics &#38; Locomotion" class="recent-card-img" loading="lazy" data-astro-cid-4wttb5qw> </div> </a> <div class="recent-card-body" data-astro-cid-4wttb5qw> <h3 class="recent-card-title" data-astro-cid-4wttb5qw> <a href="/posts/atomus-project/" class="title-link" data-astro-cid-4wttb5qw>Atomus: Humanoid Robotics &amp; Locomotion</a> </h3> <div class="recent-card-divider" data-astro-cid-4wttb5qw></div> <div class="recent-card-meta" data-astro-cid-4wttb5qw> <div class="meta-left" data-astro-cid-4wttb5qw> <span class="meta-date" data-astro-cid-4wttb5qw>Jan 10, 2025</span>  <span class="meta-dot" data-astro-cid-4wttb5qw>&middot;</span> <span class="meta-reading" data-astro-cid-4wttb5qw>4 min read</span>  </div> <div class="meta-stats" data-astro-cid-4wttb5qw> <span class="stat-item" title="Estimated reading" data-astro-cid-4wttb5qw> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-4wttb5qw><circle cx="12" cy="12" r="10" data-astro-cid-4wttb5qw></circle><polyline points="12 6 12 12 16 14" data-astro-cid-4wttb5qw></polyline></svg> </span> <span class="stat-item" title="Technical note" data-astro-cid-4wttb5qw> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-4wttb5qw><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" data-astro-cid-4wttb5qw></path></svg> </span> </div> </div> </div> </article><article class="recent-card glass-card glass-card-interactive" data-astro-cid-4wttb5qw> <a href="/posts/subot-project/" class="recent-card-img-link" tabindex="-1" data-astro-cid-4wttb5qw> <div class="recent-card-img-frame" data-astro-cid-4wttb5qw> <img src="/assets/img/subot/subot-anpei-2024.jpg" alt="SUBOT - Autonomous Robotic Inspection for Electrical Infrastructure" class="recent-card-img" loading="lazy" data-astro-cid-4wttb5qw> </div> </a> <div class="recent-card-body" data-astro-cid-4wttb5qw> <h3 class="recent-card-title" data-astro-cid-4wttb5qw> <a href="/posts/subot-project/" class="title-link" data-astro-cid-4wttb5qw>SUBOT - Autonomous Robotic Inspection for Electrical Infrastructure</a> </h3> <div class="recent-card-divider" data-astro-cid-4wttb5qw></div> <div class="recent-card-meta" data-astro-cid-4wttb5qw> <div class="meta-left" data-astro-cid-4wttb5qw> <span class="meta-date" data-astro-cid-4wttb5qw>Oct 15, 2023</span>  <span class="meta-dot" data-astro-cid-4wttb5qw>&middot;</span> <span class="meta-reading" data-astro-cid-4wttb5qw>3 min read</span>  </div> <div class="meta-stats" data-astro-cid-4wttb5qw> <span class="stat-item" title="Estimated reading" data-astro-cid-4wttb5qw> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-4wttb5qw><circle cx="12" cy="12" r="10" data-astro-cid-4wttb5qw></circle><polyline points="12 6 12 12 16 14" data-astro-cid-4wttb5qw></polyline></svg> </span> <span class="stat-item" title="Technical note" data-astro-cid-4wttb5qw> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-4wttb5qw><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" data-astro-cid-4wttb5qw></path></svg> </span> </div> </div> </div> </article> </div> </section>  <!-- Footer Navigation --> <footer class="post-footer" data-astro-cid-gysqo7gh> <hr data-astro-cid-gysqo7gh> <div class="post-footer-nav" data-astro-cid-gysqo7gh> <a href="/projects/" class="btn-footer-back" data-astro-cid-gysqo7gh> <span data-astro-cid-gysqo7gh>&larr;</span> Back to all projects
+</a> <a href="/" class="btn-footer-home" data-astro-cid-gysqo7gh>
+Home
+</a> </div> </footer> </article>  </div> </main> </div> </div> <!-- Search Modal Backdrop & Dialog --><div id="search-modal" class="search-modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-label="Search" data-astro-cid-qk3db3zz> <div class="search-modal-dialog glass-card" data-astro-cid-qk3db3zz> <div class="search-input-wrapper" data-astro-cid-qk3db3zz> <svg class="search-input-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-qk3db3zz> <circle cx="11" cy="11" r="8" data-astro-cid-qk3db3zz></circle> <line x1="21" y1="21" x2="16.65" y2="16.65" data-astro-cid-qk3db3zz></line> </svg> <input type="text" id="search-input" aria-label="Search the portfolio" class="search-input" placeholder="Search projects, articles, topics, technologies..." autocomplete="off" spellcheck="false" data-astro-cid-qk3db3zz> <button id="search-close-btn" class="search-close-btn" aria-label="Close search" type="button" data-astro-cid-qk3db3zz> <kbd class="esc-kbd" data-astro-cid-qk3db3zz>ESC</kbd> </button> </div> <div id="search-results" class="search-results-container" data-astro-cid-qk3db3zz> <div class="search-empty-state" data-astro-cid-qk3db3zz>Type a query to search across all projects, articles, and pages...</div> </div> </div> </div>  <script>
+  let searchIndex = null;
+
+  async function loadSearchIndex() {
+    if (searchIndex) return searchIndex;
+    try {
+      const res = await fetch('/search.json');
+      searchIndex = await res.json();
+      return searchIndex;
+    } catch (e) {
+      console.error('Failed to load search index', e);
+      return [];
+    }
+  }
+
+  function setupSearch() {
+    const triggers = document.querySelectorAll('.search-trigger-btn, [data-search-trigger]');
+    const modal = document.getElementById('search-modal');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsContainer = document.getElementById('search-results');
+
+    if (!modal || !input) return;
+
+    let opener;
+    function openModal() {
+      opener = document.activeElement;
+      modal.style.display = 'flex';
+      input.value = '';
+      input.focus();
+      renderResults('');
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+      opener?.focus({preventScroll: true});
+    }
+
+    triggers.forEach(trigger => trigger.addEventListener('click', openModal));
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      // Open with Cmd+K, Ctrl+K, or /
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        if (modal.style.display === 'none') openModal();
+        else closeModal();
+      } else if (e.key === '/' && document.activeElement !== input && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        openModal();
+      } else if (e.key === 'Escape' && modal.style.display !== 'none') {
+        closeModal();
+      }
+    });
+
+    input.addEventListener('keydown', (event) => {
+      const items = [...resultsContainer.querySelectorAll('.search-result-item')];
+      if (!items.length || event.isComposing) return;
+      const current = items.findIndex(item => item.classList.contains('selected'));
+      if (event.key === 'Enter') {
+        items[current]?.click();
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        const next = (current + (event.key === 'ArrowUp' ? -1 : 1) + items.length) % items.length;
+        items[current]?.classList.remove('selected');
+        items[next].classList.add('selected');
+        items[next].scrollIntoView({block: 'nearest'});
+      }
+    });
+
+    input.addEventListener('input', () => {
+      renderResults(input.value.trim());
+    });
+
+    async function renderResults(query) {
+      const data = await loadSearchIndex();
+      if (query !== input.value.trim()) return;
+      if (!query) {
+        resultsContainer.innerHTML = '<div class="search-empty-state">Type a query to search across all projects, articles, and pages...</div>';
+        return;
+      }
+
+      const q = query.toLowerCase();
+      const filtered = data.filter((item) => {
+        const titleMatch = item.title.toLowerCase().includes(q);
+        const descMatch = item.description && item.description.toLowerCase().includes(q);
+        const tagsMatch = item.tags && item.tags.some((t) => t.toLowerCase().includes(q));
+        const catMatch = item.category && item.category.toLowerCase().includes(q);
+        return titleMatch || descMatch || tagsMatch || catMatch;
+      });
+
+      if (filtered.length === 0) {
+        resultsContainer.innerHTML = `<div class="search-empty-state">No results found for "<strong>${escapeHtml(query)}</strong>"</div>`;
+        return;
+      }
+
+      resultsContainer.innerHTML = filtered.map((item, index) => {
+        const tagsHtml = item.tags && item.tags.length > 0
+          ? `<div class="search-item-tags">${item.tags.slice(0, 4).map(t => `<span class="search-tag-chip">#${escapeHtml(t)}</span>`).join('')}</div>`
+          : '';
+        return `
+          <a href="${item.url}" class="search-result-item ${index === 0 ? 'selected' : ''}">
+            <div class="search-item-top">
+              <span class="search-item-title">${escapeHtml(item.title)}</span>
+              <span class="search-item-badge">${escapeHtml(item.category)}</span>
+            </div>
+            ${item.description ? `<p class="search-item-desc">${escapeHtml(item.description)}</p>` : ''}
+            ${tagsHtml}
+          </a>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  }
+
+  setupSearch();
+  document.addEventListener('astro:after-swap', setupSearch);
+</script> </body></html> 
