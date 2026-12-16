@@ -22,4 +22,4 @@ Open http://localhost:4321. Use `npm run build` to generate the static site in `
 
 ## Deploy
 
-The GitHub Actions workflow installs dependencies from `package-lock.json`, builds the site, and deploys `dist/` to GitHub Pages when changes are pushed to `master`. It can also be run manually.
+The GitHub Actions workflow installs dependencies from `package-lock.json`, builds the site, and publishes the contents of `dist/` to the existing `gh-pages` branch on pushes to `master`. It then requests a GitHub Pages build from that branch. The workflow can also be run manually.

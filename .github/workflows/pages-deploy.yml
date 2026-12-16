@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -33,19 +31,49 @@ jobs:
       - name: Build Astro site
         run: npm run build
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload static site
+        uses: actions/upload-artifact@v4
         with:
-          path: ./dist
+          name: astro-site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  publish:
     needs: build
     runs-on: ubuntu-latest
-    name: Deploy
+    permissions:
+      contents: write
+      pages: write
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Check out the configured Pages branch
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: published
+
+      - name: Download the static site
+        uses: actions/download-artifact@v4
+        with:
+          name: astro-site
+          path: site
+
+      - name: Publish the built files to gh-pages
+        run: |
+          test -s site/index.html
+          test -s site/projects/index.html
+          test -s site/cv.pdf
+          touch site/.nojekyll
+          git -C published config user.name 'github-actions[bot]'
+          git -C published config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C published --work-tree="$GITHUB_WORKSPACE/site" add --all -- .
+          if ! git -C published diff --cached --quiet; then
+            git -C published commit -m "Publish portfolio from ${GITHUB_SHA}"
+            git -C published push origin HEAD:gh-pages
+          fi
+
+      # A push made with GITHUB_TOKEN does not trigger a branch-based Pages build.
+      - name: Request the Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
