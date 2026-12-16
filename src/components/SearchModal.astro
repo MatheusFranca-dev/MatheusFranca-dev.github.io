@@ -1,0 +1,329 @@
+---
+// SearchModal.astro
+---
+
+<!-- Search Modal Backdrop & Dialog -->
+<div id="search-modal" class="search-modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal-dialog glass-card">
+    <div class="search-input-wrapper">
+      <svg class="search-input-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="text"
+        id="search-input"
+        aria-label="Search the portfolio"
+        class="search-input"
+        placeholder="Search projects, articles, topics, technologies..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="search-close-btn" class="search-close-btn" aria-label="Close search" type="button">
+        <kbd class="esc-kbd">ESC</kbd>
+      </button>
+    </div>
+
+    <div id="search-results" class="search-results-container">
+      <div class="search-empty-state">Type a query to search across all projects, articles, and pages...</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Modal Dialog */
+  .search-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 5rem 1rem 2rem;
+  }
+
+  .search-modal-dialog {
+    width: 100%;
+    max-width: 620px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-glow);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: 80vh;
+    animation: searchModalSlideIn 150ms ease-out;
+  }
+
+  @keyframes searchModalSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .search-input-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    gap: 0.75rem;
+  }
+
+  .search-input-icon {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    color: var(--color-heading);
+    font-family: var(--font-sans);
+  }
+
+  .search-input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .search-close-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .esc-kbd {
+    font-size: 0.7rem;
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 0.15rem 0.4rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .search-results-container {
+    overflow-y: auto;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .search-empty-state {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  :global(.search-result-item) {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  :global(.search-result-item:hover),
+  :global(.search-result-item.selected) {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  :global(.search-item-top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+  }
+
+  :global(.search-item-title) {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--color-heading);
+  }
+
+  :global(.search-item-badge) {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-highlight);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+  }
+
+  :global(.search-item-desc) {
+    font-size: 0.82rem;
+    color: var(--color-text);
+    margin: 0 0 0.4rem 0;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  :global(.search-item-tags) {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  :global(.search-tag-chip) {
+    font-size: 0.68rem;
+    color: var(--color-text-muted);
+  }
+</style>
+
+<script is:inline>
+  let searchIndex = null;
+
+  async function loadSearchIndex() {
+    if (searchIndex) return searchIndex;
+    try {
+      const res = await fetch('/search.json');
+      searchIndex = await res.json();
+      return searchIndex;
+    } catch (e) {
+      console.error('Failed to load search index', e);
+      return [];
+    }
+  }
+
+  function setupSearch() {
+    const triggers = document.querySelectorAll('.search-trigger-btn, [data-search-trigger]');
+    const modal = document.getElementById('search-modal');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsContainer = document.getElementById('search-results');
+
+    if (!modal || !input) return;
+
+    let opener;
+    function openModal() {
+      opener = document.activeElement;
+      modal.style.display = 'flex';
+      input.value = '';
+      input.focus();
+      renderResults('');
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+      opener?.focus({preventScroll: true});
+    }
+
+    triggers.forEach(trigger => trigger.addEventListener('click', openModal));
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      // Open with Cmd+K, Ctrl+K, or /
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        if (modal.style.display === 'none') openModal();
+        else closeModal();
+      } else if (e.key === '/' && document.activeElement !== input && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        openModal();
+      } else if (e.key === 'Escape' && modal.style.display !== 'none') {
+        closeModal();
+      }
+    });
+
+    input.addEventListener('keydown', (event) => {
+      const items = [...resultsContainer.querySelectorAll('.search-result-item')];
+      if (!items.length || event.isComposing) return;
+      const current = items.findIndex(item => item.classList.contains('selected'));
+      if (event.key === 'Enter') {
+        items[current]?.click();
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        const next = (current + (event.key === 'ArrowUp' ? -1 : 1) + items.length) % items.length;
+        items[current]?.classList.remove('selected');
+        items[next].classList.add('selected');
+        items[next].scrollIntoView({block: 'nearest'});
+      }
+    });
+
+    input.addEventListener('input', () => {
+      renderResults(input.value.trim());
+    });
+
+    async function renderResults(query) {
+      const data = await loadSearchIndex();
+      if (query !== input.value.trim()) return;
+      if (!query) {
+        resultsContainer.innerHTML = '<div class="search-empty-state">Type a query to search across all projects, articles, and pages...</div>';
+        return;
+      }
+
+      const q = query.toLowerCase();
+      const filtered = data.filter((item) => {
+        const titleMatch = item.title.toLowerCase().includes(q);
+        const descMatch = item.description && item.description.toLowerCase().includes(q);
+        const tagsMatch = item.tags && item.tags.some((t) => t.toLowerCase().includes(q));
+        const catMatch = item.category && item.category.toLowerCase().includes(q);
+        return titleMatch || descMatch || tagsMatch || catMatch;
+      });
+
+      if (filtered.length === 0) {
+        resultsContainer.innerHTML = `<div class="search-empty-state">No results found for "<strong>${escapeHtml(query)}</strong>"</div>`;
+        return;
+      }
+
+      resultsContainer.innerHTML = filtered.map((item, index) => {
+        const tagsHtml = item.tags && item.tags.length > 0
+          ? `<div class="search-item-tags">${item.tags.slice(0, 4).map(t => `<span class="search-tag-chip">#${escapeHtml(t)}</span>`).join('')}</div>`
+          : '';
+        return `
+          <a href="${item.url}" class="search-result-item ${index === 0 ? 'selected' : ''}">
+            <div class="search-item-top">
+              <span class="search-item-title">${escapeHtml(item.title)}</span>
+              <span class="search-item-badge">${escapeHtml(item.category)}</span>
+            </div>
+            ${item.description ? `<p class="search-item-desc">${escapeHtml(item.description)}</p>` : ''}
+            ${tagsHtml}
+          </a>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  }
+
+  setupSearch();
+  document.addEventListener('astro:after-swap', setupSearch);
+</script>

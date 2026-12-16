@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /norobots/
+
+Sitemap: https://matheusfranca-dev.github.io/sitemap-index.xml

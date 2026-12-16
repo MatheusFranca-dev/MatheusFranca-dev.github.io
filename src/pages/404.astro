@@ -1,0 +1,100 @@
+---
+// 404.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404) | Matheus França"
+  description="The requested page could not be found."
+>
+  <div class="error-page-wrapper">
+    <div class="error-card glass-card">
+      <div class="error-code">404</div>
+      <h1 class="error-title">Page Not Found</h1>
+      <p class="error-message">
+        The page you are looking for might have been moved, updated, or does not exist.
+      </p>
+
+      <div class="error-actions">
+        <a href="/" class="btn-error primary">Go to Homepage</a>
+        <a href="/projects/" class="btn-error">Browse Projects</a>
+        <a href="/articles/" class="btn-error">Read Articles</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .error-page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+  }
+
+  .error-card {
+    text-align: center;
+    padding: 3rem 2rem;
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .error-code {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.05em;
+  }
+
+  .error-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 0.75rem;
+  }
+
+  .error-message {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+  }
+
+  .error-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-error {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    transition: all var(--transition-fast);
+  }
+
+  .btn-error:hover {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-accent);
+    color: var(--color-heading);
+    text-decoration: none;
+  }
+
+  .btn-error.primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  .btn-error.primary:hover {
+    background-color: var(--color-accent-hover);
+  }
+</style>

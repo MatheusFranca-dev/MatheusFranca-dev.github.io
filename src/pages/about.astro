@@ -1,0 +1,144 @@
+---
+// about.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About Matheus França | Robotics Engineer"
+  description="Background, career, and research overview of Matheus França, Robotics Engineer specializing in decision-making and autonomous systems."
+>
+  <div class="page-header">
+    <h1 class="page-title">About Matheus França</h1>
+    <p class="page-description">
+      Robotics Engineer specializing in decision-making, mission-level autonomy, and multi-robot collaboration.
+    </p>
+  </div>
+
+  <div class="about-card glass-card">
+
+    <div class="about-body">
+      <div class="profile-img-container">
+        <img src="/assets/img/matheus_franca.jpeg" alt="Matheus França" class="about-profile-img" width="160" height="160" />
+      </div>
+
+      <div class="about-text">
+        <p>
+          I am a <strong>Robotics Engineer</strong> specializing in <strong>decision-making and autonomous systems</strong>, currently working at <strong>SteerAI</strong> in Abu Dhabi, UAE.
+        </p>
+
+        <p>
+          I work on the software that turns an objective into a sequence of robot actions. That includes coordinating navigation, tracking mission progress and deciding how the robot should respond when something goes wrong.
+        </p>
+
+        <p>
+          Before joining SteerAI, I worked at <strong>SENAI CIMATEC</strong> on autonomous robotic systems, perception, and computer vision, including robotic inspection systems for demanding industrial environments (such as the SUBOT platform).
+        </p>
+
+        <p>
+          I hold an MSc in Mechatronics from the <strong>Federal University of Bahia (UFBA)</strong>, where my research investigated coordination and collaboration in heterogeneous multi-robot systems, and a Bachelor's in Control and Automation Engineering.
+        </p>
+      </div>
+    </div>
+
+    <div class="quick-nav-boxes">
+      <a href="/" class="quick-nav-box glass-card glass-card-interactive">
+        <span class="qbox-title">Homepage &rarr;</span>
+        <span class="qbox-desc">Featured projects &amp; latest engineering notes</span>
+      </a>
+      <a href="/professional/" class="quick-nav-box glass-card glass-card-interactive">
+        <span class="qbox-title">Professional Experience &rarr;</span>
+        <span class="qbox-desc">Detailed career history and industrial R&amp;D</span>
+      </a>
+      <a href="/publications/" class="quick-nav-box glass-card glass-card-interactive">
+        <span class="qbox-title">Publications &rarr;</span>
+        <span class="qbox-desc">Peer-reviewed papers and MSc dissertation</span>
+      </a>
+      <a href="/projects/" class="quick-nav-box glass-card glass-card-interactive">
+        <span class="qbox-title">All Projects &rarr;</span>
+        <span class="qbox-desc">Complete 18-project robotics portfolio</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    margin-bottom: 0.5rem;
+  }
+
+  .page-description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+    max-width: 680px;
+  }
+
+  .about-card {
+    padding: 2rem;
+  }
+
+
+  .about-body {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+  }
+
+  .about-profile-img {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .about-text {
+    flex: 1;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+
+  .quick-nav-boxes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .quick-nav-box {
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .qbox-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--color-accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .qbox-desc {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 768px) {
+    .about-body {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .quick-nav-boxes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

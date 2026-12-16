@@ -1,0 +1,284 @@
+---
+// Sidebar.astro
+import ThemeToggle from './ThemeToggle.astro';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navItems = [
+  { label: 'HOME', href: '/', icon: 'home' },
+  { label: 'PROJECTS', href: '/projects/', icon: 'robot' },
+  { label: 'ARTICLES', href: '/articles/', icon: 'newspaper' },
+  { label: 'EDUCATION', href: '/education/', icon: 'academic' },
+  { label: 'PROFESSIONAL', href: '/professional/', icon: 'briefcase' },
+  { label: 'PUBLICATIONS', href: '/publications/', icon: 'document' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/' || currentPath === '';
+  if (href === '/projects/' && currentPath.startsWith('/posts/')) return true;
+  return currentPath.startsWith(href);
+};
+---
+
+<aside class="sidebar-desktop">
+  <div class="sidebar-inner">
+    <!-- Profile Area -->
+    <div class="profile-section">
+      <a href="/" class="avatar-link" aria-label="Go to homepage">
+        <img src="/assets/img/matheus_franca.jpeg" alt="Matheus França" class="profile-avatar" width="112" height="112" />
+      </a>
+      <h2 class="profile-name">
+        <a href="/">Matheus França</a>
+      </h2>
+      <p class="profile-tagline">
+        Robotics Engineer - Decision-Making &amp; Autonomous Systems
+      </p>
+    </div>
+
+    <!-- Instant Search Trigger -->
+    <button id="search-trigger-btn" class="search-trigger-btn" aria-label="Search portfolio" type="button" title="Search (Ctrl+K or /)">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <span class="search-btn-text">Search...</span>
+      <kbd class="search-shortcut">⌘K</kbd>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav" aria-label="Main Navigation">
+      <ul>
+        {navItems.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <li class={active ? 'nav-item active' : 'nav-item'}>
+              <a href={item.href} class="nav-link">
+                <span class="nav-icon">
+                  {item.icon === 'home' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                  )}
+                  {item.icon === 'robot' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line></svg>
+                  )}
+                  {item.icon === 'newspaper' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
+                  )}
+                  {item.icon === 'academic' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                  )}
+                  {item.icon === 'briefcase' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                  )}
+                  {item.icon === 'document' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  )}
+                </span>
+                <span class="nav-text">{item.label}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <!-- Bottom Footer Area -->
+    <div class="sidebar-footer">
+      <div class="social-wrapper">
+        <SocialLinks />
+      </div>
+      <div class="theme-wrapper">
+        <ThemeToggle />
+      </div>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .search-trigger-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.85rem;
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    margin-bottom: 1.25rem;
+  }
+
+  .search-trigger-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-heading);
+    background-color: var(--color-surface);
+  }
+
+  .search-btn-text {
+    flex: 1;
+    text-align: left;
+  }
+
+  .search-shortcut {
+    font-size: 0.7rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 0.1rem 0.35rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .sidebar-desktop {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--sidebar-border);
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+  }
+
+  .sidebar-inner {
+    padding: 2.5rem 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow-y: auto;
+  }
+
+  .profile-section {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .avatar-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+  }
+
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .avatar-link:hover .profile-avatar {
+    transform: scale(1.03);
+    border-color: var(--color-accent);
+  }
+
+  .profile-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .profile-name a {
+    color: var(--color-heading);
+    text-decoration: none;
+  }
+
+  .profile-name a:hover {
+    color: var(--color-accent);
+  }
+
+  .profile-tagline {
+    font-size: 0.8rem;
+    color: var(--sidebar-text);
+    line-height: 1.4;
+    font-style: italic;
+    margin: 0 auto;
+    max-width: 200px;
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .nav-item {
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition-fast);
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 1rem;
+    color: var(--sidebar-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.85;
+  }
+
+  .nav-item:hover .nav-link {
+    color: var(--sidebar-text-active);
+    background-color: var(--color-surface-elevated);
+    text-decoration: none;
+  }
+
+  .nav-item.active .nav-link {
+    color: var(--sidebar-text-active);
+    background-color: var(--color-surface-elevated);
+    border-left: 3px solid var(--color-accent);
+    padding-left: calc(1rem - 3px);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .theme-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
+  @media (max-width: 900px) {
+    .sidebar-desktop {
+      display: none;
+    }
+  }
+</style>

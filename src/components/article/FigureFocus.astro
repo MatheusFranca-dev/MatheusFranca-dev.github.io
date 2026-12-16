@@ -1,0 +1,558 @@
+---
+// FigureFocus.astro - Focus mode lightbox for technical vector illustrations
+---
+
+<div id="figure-focus-modal" class="fig-focus-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-label="Figure Focus Mode">
+  <div class="fig-focus-dialog glass-card">
+    <div class="fig-focus-header">
+      <div class="fig-focus-header-left">
+        <span class="fig-focus-badge" id="fig-focus-badge">FIGURE FOCUS</span>
+        <span class="fig-focus-hint" id="fig-focus-hint">Wheel / pinch to zoom &bull; Drag to pan</span>
+      </div>
+
+      <div class="fig-focus-toolbar">
+        <button id="btn-zoom-out" class="fig-tool-btn" aria-label="Zoom out (-)" title="Zoom out (-)" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+
+        <button id="btn-zoom-reset" class="fig-tool-btn fig-zoom-display" aria-label="Reset zoom (0)" title="Reset zoom (0)" type="button">
+          <span id="fig-zoom-val">100%</span>
+        </button>
+
+        <button id="btn-zoom-in" class="fig-tool-btn" aria-label="Zoom in (+)" title="Zoom in (+)" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+
+        <button id="btn-close-figure-focus" class="fig-close-btn" aria-label="Close figure focus (Esc)" title="Close (Esc)" type="button">&times;</button>
+      </div>
+    </div>
+
+    <div class="fig-focus-image-box" id="fig-focus-image-box">
+      <img id="fig-focus-img" alt="Figure Focus Mode" class="fig-focus-render" draggable="false" />
+    </div>
+
+    <div class="fig-focus-caption" id="fig-focus-caption">
+      Figure concept explanation.
+    </div>
+  </div>
+</div>
+
+<style>
+  .fig-focus-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.86);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    animation: fadeInModal 150ms ease-out;
+  }
+
+  @keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .fig-focus-dialog {
+    width: 100%;
+    max-width: 1020px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-glow);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 92vh;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .fig-focus-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .fig-focus-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .fig-focus-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    color: var(--color-highlight);
+    letter-spacing: 0.08em;
+  }
+
+  .fig-focus-hint {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .fig-focus-toolbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .fig-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.55rem;
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .fig-tool-btn:hover:not(:disabled) {
+    color: var(--color-heading);
+    border-color: var(--color-accent);
+    background: var(--color-surface-hover);
+  }
+
+  .fig-tool-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .fig-zoom-display {
+    min-width: 52px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .fig-close-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 1.5rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    line-height: 1;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0.25rem;
+    transition: all var(--transition-fast);
+  }
+
+  .fig-close-btn:hover {
+    color: var(--color-heading);
+    background: var(--color-surface-hover);
+    border-color: var(--color-border);
+  }
+
+  .fig-focus-image-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    background: var(--color-bg);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    padding: 1rem;
+    min-height: 320px;
+    max-height: 65vh;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: zoom-in;
+  }
+
+  .fig-focus-render {
+    max-width: 100%;
+    max-height: 62vh;
+    object-fit: contain;
+    transform-origin: center center;
+    will-change: transform;
+    transition: transform 0.15s ease-out;
+    pointer-events: auto;
+  }
+
+  .fig-focus-caption {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-top: 0.75rem;
+    text-align: center;
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  @media (max-width: 640px) {
+    .fig-focus-dialog {
+      padding: 1rem 0.85rem;
+      max-height: 94vh;
+    }
+    .fig-focus-hint {
+      display: none;
+    }
+    .fig-focus-image-box {
+      min-height: 240px;
+      max-height: 60vh;
+      padding: 0.5rem;
+    }
+    .fig-zoom-display {
+      min-width: 44px;
+      font-size: 0.7rem;
+    }
+  }
+</style>
+
+<script is:inline>
+  function initFigureFocus() {
+    const modal = document.getElementById('figure-focus-modal');
+    if (!modal) return;
+
+    const imgEl = modal.querySelector('#fig-focus-img');
+    const capEl = modal.querySelector('#fig-focus-caption');
+    const imageBox = modal.querySelector('#fig-focus-image-box');
+    const closeBtn = modal.querySelector('#btn-close-figure-focus');
+    const btnZoomIn = modal.querySelector('#btn-zoom-in');
+    const btnZoomOut = modal.querySelector('#btn-zoom-out');
+    const btnZoomReset = modal.querySelector('#btn-zoom-reset');
+    const zoomVal = modal.querySelector('#fig-zoom-val');
+
+    // Zoom & Pan state
+    let scale = 1.0;
+    let translateX = 0;
+    let translateY = 0;
+    const MIN_SCALE = 1.0;
+    const MAX_SCALE = 5.0;
+    const SCALE_STEP = 0.35;
+
+    // Drag state
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    // Touch pinch state
+    let initialPinchDist = 0;
+    let initialScale = 1.0;
+    let startTouchX = 0;
+    let startTouchY = 0;
+
+    function updateControls() {
+      if (zoomVal) {
+        zoomVal.textContent = `${Math.round(scale * 100)}%`;
+      }
+      if (btnZoomOut) {
+        btnZoomOut.disabled = scale <= MIN_SCALE + 0.01;
+      }
+      if (btnZoomIn) {
+        btnZoomIn.disabled = scale >= MAX_SCALE - 0.01;
+      }
+      if (imageBox) {
+        if (scale > 1.0) {
+          imageBox.style.cursor = isDragging ? 'grabbing' : 'grab';
+        } else {
+          imageBox.style.cursor = 'zoom-in';
+        }
+      }
+    }
+
+    function clampTranslation() {
+      if (!imageBox || scale <= 1.0) {
+        translateX = 0;
+        translateY = 0;
+        return;
+      }
+      const maxPanX = Math.max(0, ((imageBox.clientWidth * scale) - imageBox.clientWidth) / 2 + 40);
+      const maxPanY = Math.max(0, ((imageBox.clientHeight * scale) - imageBox.clientHeight) / 2 + 40);
+      translateX = Math.max(-maxPanX, Math.min(maxPanX, translateX));
+      translateY = Math.max(-maxPanY, Math.min(maxPanY, translateY));
+    }
+
+    function applyTransform(animated = true) {
+      if (!imgEl) return;
+      imgEl.style.transition = animated ? 'transform 0.15s ease-out' : 'none';
+      imgEl.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+      updateControls();
+    }
+
+    function setZoom(newScale, focalX, focalY, animated = true) {
+      const clampedScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, newScale));
+      if (clampedScale === MIN_SCALE) {
+        scale = MIN_SCALE;
+        translateX = 0;
+        translateY = 0;
+      } else {
+        if (focalX !== undefined && focalY !== undefined && scale > 0) {
+          const ratio = clampedScale / scale;
+          translateX = focalX - (focalX - translateX) * ratio;
+          translateY = focalY - (focalY - translateY) * ratio;
+        }
+        scale = clampedScale;
+        clampTranslation();
+      }
+      applyTransform(animated);
+    }
+
+    function resetZoom() {
+      setZoom(1.0, 0, 0, true);
+    }
+
+    function zoomIn() {
+      setZoom(scale + SCALE_STEP, 0, 0, true);
+    }
+
+    function zoomOut() {
+      setZoom(scale - SCALE_STEP, 0, 0, true);
+    }
+
+    function openFocus(src, caption) {
+      if (!imgEl || !capEl) return;
+      imgEl.src = src;
+      capEl.textContent = caption || '';
+      resetZoom();
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    }
+
+    function closeFocus() {
+      modal.style.display = 'none';
+      if (imgEl) {
+        imgEl.src = '';
+      }
+      resetZoom();
+      document.body.style.overflow = '';
+    }
+
+    // Header Toolbar Actions
+    btnZoomIn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      zoomIn();
+    });
+
+    btnZoomOut?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      zoomOut();
+    });
+
+    btnZoomReset?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetZoom();
+    });
+
+    closeBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeFocus();
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeFocus();
+    });
+
+    // Mouse Wheel Zoom
+    imageBox?.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = imageBox.getBoundingClientRect();
+      const focalX = e.clientX - rect.left - rect.width / 2;
+      const focalY = e.clientY - rect.top - rect.height / 2;
+      const delta = e.deltaY < 0 ? SCALE_STEP : -SCALE_STEP;
+      setZoom(scale + delta, focalX, focalY, true);
+    }, { passive: false });
+
+    // Double Click to Zoom / Reset
+    imageBox?.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      if (scale > 1.0) {
+        resetZoom();
+      } else {
+        const rect = imageBox.getBoundingClientRect();
+        const focalX = e.clientX - rect.left - rect.width / 2;
+        const focalY = e.clientY - rect.top - rect.height / 2;
+        setZoom(2.2, focalX, focalY, true);
+      }
+    });
+
+    // Mouse Drag / Pan when Zoomed
+    imageBox?.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      if (scale > 1.0) {
+        isDragging = true;
+        startX = e.clientX - translateX;
+        startY = e.clientY - translateY;
+        imageBox.style.cursor = 'grabbing';
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      translateX = e.clientX - startX;
+      translateY = e.clientY - startY;
+      clampTranslation();
+      applyTransform(false);
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = false;
+        clampTranslation();
+        applyTransform(true);
+      }
+    });
+
+    // Touch Support (Pinch to Zoom & 1-Finger Pan)
+    imageBox?.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        initialPinchDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        initialScale = scale;
+      } else if (e.touches.length === 1 && scale > 1.0) {
+        isDragging = true;
+        startTouchX = e.touches[0].clientX - translateX;
+        startTouchY = e.touches[0].clientY - translateY;
+      }
+    }, { passive: true });
+
+    imageBox?.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && initialPinchDist > 0) {
+        e.preventDefault();
+        const dist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        const factor = dist / initialPinchDist;
+        setZoom(initialScale * factor, 0, 0, false);
+      } else if (e.touches.length === 1 && isDragging && scale > 1.0) {
+        e.preventDefault();
+        translateX = e.touches[0].clientX - startTouchX;
+        translateY = e.touches[0].clientY - startTouchY;
+        clampTranslation();
+        applyTransform(false);
+      }
+    }, { passive: false });
+
+    imageBox?.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) {
+        initialPinchDist = 0;
+      }
+      if (e.touches.length === 0) {
+        isDragging = false;
+        clampTranslation();
+        applyTransform(true);
+      }
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (modal.style.display === 'none') return;
+
+      if (e.key === 'Escape') {
+        closeFocus();
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        zoomIn();
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        zoomOut();
+      } else if (e.key === '0') {
+        e.preventDefault();
+        resetZoom();
+      } else if (scale > 1.0) {
+        const panStep = 40;
+        if (e.key === 'ArrowLeft') {
+          translateX += panStep;
+          clampTranslation();
+          applyTransform(true);
+        } else if (e.key === 'ArrowRight') {
+          translateX -= panStep;
+          clampTranslation();
+          applyTransform(true);
+        } else if (e.key === 'ArrowUp') {
+          translateY += panStep;
+          clampTranslation();
+          applyTransform(true);
+        } else if (e.key === 'ArrowDown') {
+          translateY -= panStep;
+          clampTranslation();
+          applyTransform(true);
+        }
+      }
+    });
+
+    // Attach click and keyboard listeners to figures and hero cover images
+    const figures = document.querySelectorAll('.markdown-content img, [data-focus-image]');
+    figures.forEach((fig) => {
+      if (fig.hasAttribute('data-fig-focus-attached')) return;
+      fig.setAttribute('data-fig-focus-attached', 'true');
+
+      fig.style.cursor = 'zoom-in';
+      if (!fig.getAttribute('title')) {
+        fig.title = 'Click to enlarge image';
+      }
+      if (!fig.hasAttribute('tabindex')) {
+        fig.setAttribute('tabindex', '0');
+        fig.setAttribute('role', 'button');
+      }
+
+      const triggerOpen = () => {
+        const figureParent = fig.closest('figure');
+        const figCaption = figureParent?.querySelector('figcaption');
+        const nextEm = fig.nextElementSibling;
+        const caption =
+          fig.getAttribute('data-caption') ||
+          figCaption?.textContent ||
+          (nextEm?.tagName === 'EM' ? nextEm.textContent : fig.alt);
+
+        const src = fig.getAttribute('data-focus-src') || fig.src;
+        openFocus(src, caption);
+      };
+
+      fig.addEventListener('click', triggerOpen);
+      fig.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerOpen();
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFigureFocus);
+  } else {
+    initFigureFocus();
+  }
+  document.addEventListener('astro:page-load', initFigureFocus);
+  document.addEventListener('astro:after-swap', initFigureFocus);
+</script>

@@ -1,0 +1,422 @@
+---
+// articles/[slug].astro
+import type { CollectionEntry } from 'astro:content';
+import { getVisibleArticles } from '../../data/articles';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/article/TableOfContents.astro';
+import FigureFocus from '../../components/article/FigureFocus.astro';
+import RecentPosts from '../../components/article/RecentPosts.astro';
+import ShareBar from '../../components/article/ShareBar.astro';
+import ShareMenu from '../../components/article/ShareMenu.astro';
+import ArticleAuthorNote from '../../components/article/ArticleAuthorNote.astro';
+
+export async function getStaticPaths() {
+  const articles = await getVisibleArticles();
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article }
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+}
+
+const { article } = Astro.props;
+const { Content } = await article.render();
+
+const formattedDate = new Date(article.data.date).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric'
+});
+
+const formattedUpdatedDate = article.data.updated
+  ? new Date(article.data.updated).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    })
+  : null;
+
+const authorName = article.data.author || 'Matheus França';
+// Estimate reading time for the prose and labels, excluding markup and references.
+function estimateReadingTime(body: string) {
+  const prose = body.split(/^## References\b/m, 1)[0]
+    .replace(/<!--[\s\S]*?-->|<(svg|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>|!\[[^\]]*\]\([^)]+\)|\]\([^)]+\)|&[\w#]+;/g, ' ');
+  const words = prose.split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
+  return `${Math.max(1, Math.ceil(words / 200))} min read`;
+}
+
+const readingTime = estimateReadingTime(article.body);
+
+const allArticles = await getVisibleArticles();
+const recentArticles = allArticles
+  .filter((a) => a.slug !== article.slug)
+  .slice(0, 3)
+  .map((a) => {
+    const thumb = a.data.thumbnail || (typeof a.data.image === 'object' ? a.data.image?.src : a.data.image);
+    return {
+      title: a.data.title,
+      url: `/articles/${a.slug}/`,
+      image: thumb,
+      date: a.data.date,
+      readingTime: estimateReadingTime(a.body),
+      category: a.data.category,
+      tags: a.data.tags
+    };
+  });
+
+const heroImage = typeof article.data.image === 'object'
+  ? article.data.image?.src
+  : article.data.image;
+const heroAlt = typeof article.data.image === 'object' ? article.data.image.alt : undefined;
+---
+
+<BaseLayout
+  title={`${article.data.title} | Matheus França`}
+  description={article.data.description || `Technical article: ${article.data.title}`}
+  image={heroImage || article.data.thumbnail}
+  type="article"
+  publishDate={article.data.date}
+>
+  <TableOfContents />
+  <FigureFocus />
+
+  <article class="technical-article">
+    <!-- Breadcrumb / Back Link & Share Menu -->
+    <div class="article-nav-top">
+      <a href="/articles/" class="back-link">
+        <span>&larr;</span> Back to all articles
+      </a>
+      <ShareMenu title={article.data.title} />
+    </div>
+
+    <!-- Header -->
+    <header class="article-header">
+      <div class="author-row">
+        <img src="/assets/img/matheus_franca.jpeg" alt={authorName} class="author-avatar" width="40" height="40" />
+        <div class="author-meta-text">
+          <span class="author-name">{authorName}</span>
+          <div class="author-sub-meta">
+            <time datetime={new Date(article.data.date).toISOString()} class="article-date">{formattedDate}</time>
+            <span class="meta-dot">&middot;</span>
+            <span class="reading-time">{readingTime}</span>
+            {article.data.category && (
+              <>
+                <span class="meta-dot">&middot;</span>
+                <span class="article-category">{article.data.category}</span>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <h1 class="article-title">{article.data.title}</h1>
+
+      {formattedUpdatedDate && (
+        <div class="article-updated-row">
+          Updated: {formattedUpdatedDate}
+        </div>
+      )}
+
+      {article.data.tags && article.data.tags.length > 0 && (
+        <div class="article-tags-row">
+          {article.data.tags.map((tag) => (
+            <span class="article-tag-pill">#{tag}</span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    {article.data.author_note && <ArticleAuthorNote />}
+
+    {heroImage && (
+      <div class="hero-image-wrapper">
+        <img
+          src={heroImage}
+          alt={heroAlt || article.data.title}
+          class="preview-hero-img"
+          data-focus-image
+          data-caption={article.data.title}
+          tabindex="0"
+          role="button"
+          aria-label={`Enlarge cover image: ${article.data.title}`}
+          title="Click to enlarge cover image"
+        />
+      </div>
+    )}
+
+    <!-- Body Content with KaTeX & Code -->
+    <div class="article-body markdown-content">
+      <Content />
+    </div>
+
+    <!-- Social Share Bar -->
+    <ShareBar title={article.data.title} description={article.data.description} />
+
+    <!-- Recent Posts Section -->
+    {recentArticles.length > 0 && (
+      <RecentPosts
+        title="Recent Posts"
+        seeAllUrl="/articles/"
+        items={recentArticles}
+      />
+    )}
+
+    <!-- Footer Navigation -->
+    <footer class="article-footer">
+      <hr />
+      <div class="article-footer-nav">
+        <a href="/articles/" class="btn-footer-back">
+          <span>&larr;</span> Back to all articles
+        </a>
+        <a href="/" class="btn-footer-home">
+          Home
+        </a>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .technical-article {
+    max-width: 100%;
+  }
+
+  .article-nav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .back-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    transition: transform var(--transition-fast);
+  }
+
+  .back-link:hover {
+    transform: translateX(-3px);
+    text-decoration: none;
+  }
+
+  .article-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .author-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+  }
+
+  .author-meta-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .author-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    line-height: 1.3;
+  }
+
+  .author-sub-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .meta-dot {
+    color: var(--color-text-muted);
+    opacity: 0.5;
+  }
+
+  .article-category {
+    color: var(--color-highlight);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+
+  .article-updated-row {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .article-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+
+  .article-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .article-tag-pill {
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Markdown body styling */
+  .markdown-content {
+    color: var(--color-text);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .markdown-content :global(h2) {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-top: 2.25rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .markdown-content :global(h3) {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-top: 1.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .markdown-content :global(p) {
+    margin-bottom: 1.25rem;
+  }
+
+  .markdown-content :global(p:has(> img)) {
+    text-align: center;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .markdown-content :global(img) {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .markdown-content :global(blockquote) {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1.25rem;
+    margin: 1.5rem 0;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .markdown-content :global(img + em),
+  .markdown-content :global(p:has(> img) > em),
+  .markdown-content :global(p:has(> img) + p:has(> em:only-child) > em) {
+    display: block;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-image-wrapper {
+    margin: 1.5rem 0 2.5rem 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    background: transparent;
+    line-height: 0;
+    display: block;
+  }
+
+  .hero-image-wrapper img,
+  .hero-image-wrapper .preview-hero-img {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: cover;
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .article-footer {
+    margin-top: 3.5rem;
+  }
+
+  .article-footer hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin-bottom: 1.5rem;
+  }
+
+  .article-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .btn-footer-back,
+  .btn-footer-home {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .btn-footer-back:hover,
+  .btn-footer-home:hover {
+    color: var(--color-highlight);
+    text-decoration: none;
+  }
+</style>

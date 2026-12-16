@@ -1,0 +1,229 @@
+---
+// education.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const degrees = [
+  {
+    title: 'Master of Science in Mechatronics',
+    institution: 'Federal University of Bahia (UFBA)',
+    location: 'Salvador, BA, Brazil',
+    period: '2022 – 2024',
+    thesis: 'Collaboration of Heterogeneous Robots in a Civil Construction Environment: A Modular and Integrative Proposal'
+  },
+  {
+    title: 'Bachelor of Science in Control and Automation Engineering',
+    institution: 'Area 1 Wyden',
+    location: 'Salvador, BA, Brazil',
+    period: '2016 – 2021',
+    thesis: 'ADAM: Humanoid Prototype with an Open-Source Approach to Developing New Technologies'
+  }
+];
+
+const certificates = [
+  {
+    title: 'Introduction to Self-Driving Cars',
+    issuer: 'Coursera',
+    year: '2020',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/UZXLV3MFH2JZ'
+  },
+  {
+    title: 'Winter Challenge 14ª Edição',
+    issuer: 'RoboCore Tecnologia',
+    year: '2018',
+    url: 'https://www.robocore.net/GeraPDF/certificado.php?id=26508'
+  },
+  {
+    title: 'Winter Challenge 13ª Edição',
+    issuer: 'RoboCore Tecnologia',
+    year: '2017',
+    url: 'https://www.robocore.net/GeraPDF/certificado.php?id=21289'
+  }
+];
+---
+
+<BaseLayout
+  title="Education & Certifications | Matheus França"
+  description="Academic background and engineering degrees: MSc in Mechatronics (UFBA) and Bachelor in Control & Automation Engineering."
+>
+  <div class="page-header">
+    <h1 class="page-title">Education &amp; Credentials</h1>
+    <p class="page-description">
+      Academic foundation in mechatronics, multi-robot collaboration, control theory, and autonomous systems.
+    </p>
+  </div>
+
+  <div class="education-section">
+    <h2 class="section-title">Academic Degrees</h2>
+    <div class="degrees-list">
+      {degrees.map((deg) => (
+        <div class="degree-card glass-card">
+          <div class="degree-header">
+            <div>
+              <h3 class="degree-title">{deg.title}</h3>
+              <div class="degree-institution">{deg.institution} &middot; {deg.location}</div>
+            </div>
+            <span class="degree-period">{deg.period}</span>
+          </div>
+
+          <div class="degree-thesis">
+            <strong>Thesis / Final Project:</strong> "{deg.thesis}"
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="certificates-section">
+    <h2 class="section-title">Certifications &amp; Competitions</h2>
+    <div class="certificates-grid">
+      {certificates.map((cert) => (
+        <div class="cert-card glass-card">
+          <div class="cert-year">{cert.year}</div>
+          <h3 class="cert-title">{cert.title}</h3>
+          <div class="cert-issuer">{cert.issuer}</div>
+          <a href={cert.url} target="_blank" rel="noopener noreferrer" class="cert-link">
+            View Certificate <span>&rarr;</span>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    margin-bottom: 0.5rem;
+  }
+
+  .page-description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+    max-width: 680px;
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 1.25rem;
+  }
+
+  .degrees-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .degree-card {
+    padding: 1.5rem;
+  }
+
+  .degree-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .degree-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin: 0 0 0.25rem 0;
+  }
+
+  .degree-institution {
+    font-size: 0.9rem;
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .degree-period {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .degree-thesis {
+    font-size: 0.9rem;
+    color: var(--color-text);
+    line-height: 1.5;
+    background-color: var(--color-surface-elevated);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.85rem;
+    border-left: 3px solid var(--color-accent);
+  }
+
+  .certificates-section {
+    margin-top: 2rem;
+  }
+
+  .certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .cert-card {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cert-year {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .cert-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin: 0 0 0.35rem 0;
+    line-height: 1.35;
+  }
+
+  .cert-issuer {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .cert-link {
+    margin-top: auto;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .cert-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 850px) {
+    .certificates-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

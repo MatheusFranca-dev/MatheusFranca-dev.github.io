@@ -1,0 +1,13 @@
+{
+  "name": "Matheus França | Robotics Engineer",
+  "short_name": "Matheus França",
+  "description": "Robotics projects, research and professional experience.",
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "152x152", "type": "image/png" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "start_url": "/",
+  "theme_color": "#f8fafc",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}

@@ -1,0 +1,48 @@
+---
+// ArticleAuthorNote.astro - Reusable educational and professional disclaimer
+---
+
+<details class="author-note-card">
+  <summary class="author-note-prefix">Author’s note · Simplified educational examples</summary>
+  <div class="author-note-content">
+    This article is intended for educational and technical discussion. It reflects my personal interpretation of the referenced material and my own experience, and should not be understood as representing the views, architectures, products, or practices of any current or former employer or other organization mentioned. Examples and diagrams are intentionally simplified to explain concepts and should not be treated as production, safety, legal, or operational guidance.
+  </div>
+</details>
+
+<style>
+  .author-note-card {
+    margin: 1.5rem 0 2rem 0;
+    padding: 0.9rem 1.25rem;
+    background: rgba(255, 255, 255, 0.025);
+    border-left: 3px solid var(--color-accent);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  :global(.light-theme) .author-note-card {
+    background: rgba(0, 0, 0, 0.02);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    border-right: 1px solid rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .author-note-content {
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .author-note-prefix {
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  details[open] summary {
+    margin-bottom: 0.5rem;
+  }
+</style>

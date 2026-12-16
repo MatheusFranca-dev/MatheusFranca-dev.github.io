@@ -1,0 +1,63 @@
+---
+// ReferenceList.astro
+interface Reference {
+  text: string;
+  url?: string;
+}
+
+interface Props {
+  references: (string | Reference)[];
+}
+
+const { references } = Astro.props;
+---
+
+<div class="references-section">
+  <h2 class="references-heading">References</h2>
+  <ol class="references-list">
+    {references.map((ref) => {
+      if (typeof ref === 'string') {
+        return <li class="reference-item" set:html={ref} />;
+      }
+      return (
+        <li class="reference-item">
+          <span>{ref.text}</span>
+          {ref.url && (
+            <a href={ref.url} target="_blank" rel="noopener noreferrer" class="ref-link">
+              [{ref.url}]
+            </a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</div>
+
+<style>
+  .references-section {
+    margin: 2.5rem 0 1.5rem 0;
+  }
+
+  .references-heading {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 1rem;
+  }
+
+  .references-list {
+    padding-left: 1.5rem;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .reference-item {
+    margin-bottom: 0.75rem;
+  }
+
+  .ref-link {
+    word-break: break-all;
+    margin-left: 0.35rem;
+  }
+</style>

@@ -1,31 +1,26 @@
 {
-  "name": "jekyll-theme-chirpy",
-  "version": "5.0.2",
-  "description": "A minimal, sidebar, responsive web design Jekyll theme that focuses on text presentation.",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
+  "name": "matheusfranca-portfolio",
+  "version": "2.0.0",
+  "description": "Matheus França - Robotics Engineer Portfolio",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "astro preview",
+    "astro": "astro"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cotes2020/jekyll-theme-chirpy.git"
-  },
-  "author": "Cotes Chung",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/cotes2020/jekyll-theme-chirpy/issues"
-  },
-  "homepage": "https://github.com/cotes2020/jekyll-theme-chirpy#readme",
   "dependencies": {
-    "chart.js": "^3.7.0",
-    "gulp": "^4.0.2",
-    "gulp-concat": "^2.6.1",
-    "gulp-insert": "^0.5.0",
-    "gulp-rename": "^2.0.0",
-    "gulp-uglify": "^3.0.2",
-    "uglify-js": "^3.14.3"
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.4.1",
+    "katex": "^0.16.21",
+    "pdfkit": "^0.21.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/pdfkit": "^0.17.7",
+    "unist-util-visit": "^5.2.0"
   }
 }

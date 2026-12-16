@@ -1,0 +1,202 @@
+---
+// MobileNav.astro
+import ThemeToggle from './ThemeToggle.astro';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navItems = [
+  { label: 'HOME', href: '/' },
+  { label: 'PROJECTS', href: '/projects/' },
+  { label: 'ARTICLES', href: '/articles/' },
+  { label: 'EDUCATION', href: '/education/' },
+  { label: 'PROFESSIONAL', href: '/professional/' },
+  { label: 'PUBLICATIONS', href: '/publications/' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/' || currentPath === '';
+  if (href === '/projects/' && currentPath.startsWith('/posts/')) return true;
+  return currentPath.startsWith(href);
+};
+---
+
+<header class="mobile-header">
+  <div class="mobile-header-left">
+    <a href="/" class="mobile-brand">
+      <img src="/assets/img/matheus_franca.jpeg" alt="Matheus" class="mobile-avatar" width="36" height="36" />
+      <span class="mobile-title">Matheus França</span>
+    </a>
+  </div>
+  <div class="mobile-header-right">
+    <button class="mobile-search-btn search-trigger-btn" aria-label="Search" type="button" title="Search">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+    <ThemeToggle />
+    <button id="mobile-menu-btn" aria-controls="mobile-drawer" aria-expanded="false" class="mobile-menu-toggle" aria-label="Toggle navigation menu" type="button">
+      <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div id="mobile-drawer" class="mobile-drawer" style="display: none;">
+  <nav class="mobile-nav">
+    <ul>
+      {navItems.map((item) => (
+        <li class={isActive(item.href) ? 'active' : ''}>
+          <a href={item.href} class="mobile-nav-link">{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="mobile-drawer-footer">
+    <SocialLinks />
+  </div>
+</div>
+
+<style>
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--color-heading);
+  }
+
+  .mobile-avatar {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .mobile-title {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .mobile-header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .mobile-search-btn {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    margin-bottom: 0 !important;
+    padding: 0;
+    transition: all var(--transition-fast);
+  }
+
+  .mobile-search-btn:hover {
+    color: var(--color-heading);
+    border-color: var(--color-accent);
+    background-color: var(--color-surface-elevated);
+  }
+
+  .mobile-menu-toggle {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    top: 61px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-bg);
+    z-index: 99;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .mobile-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .mobile-nav li.active .mobile-nav-link {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background-color: var(--color-surface-elevated);
+  }
+
+  .mobile-drawer-footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    justify-content: center;
+  }
+</style>
+
+<script is:inline>
+  function setupMobileMenu() {
+    const btn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (!btn || !drawer) return;
+
+    const hamburgerIcon = btn.querySelector('.hamburger-icon');
+    const closeIcon = btn.querySelector('.close-icon');
+
+    btn.addEventListener('click', () => {
+      const isOpen = drawer.style.display !== 'none';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      drawer.style.display = isOpen ? 'none' : 'flex';
+      hamburgerIcon.style.display = isOpen ? 'block' : 'none';
+      closeIcon.style.display = isOpen ? 'none' : 'block';
+    });
+  }
+  setupMobileMenu();
+  document.addEventListener('astro:after-swap', setupMobileMenu);
+</script>

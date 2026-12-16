@@ -1,0 +1,624 @@
+---
+// posts/[slug].astro
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/article/TableOfContents.astro';
+import FigureFocus from '../../components/article/FigureFocus.astro';
+import RecentPosts from '../../components/article/RecentPosts.astro';
+import ShareBar from '../../components/article/ShareBar.astro';
+import ShareMenu from '../../components/article/ShareMenu.astro';
+import ArticleAuthorNote from '../../components/article/ArticleAuthorNote.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+interface TeamMember {
+  name: string;
+  role?: string;
+  avatar?: string;
+  url?: string;
+}
+
+const { project } = Astro.props;
+const { Content } = await project.render();
+
+const formattedDate = new Date(project.data.date).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric'
+});
+
+const formattedUpdatedDate = project.data.updated
+  ? new Date(project.data.updated).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    })
+  : null;
+
+// Normalize team members
+let teamMembers: TeamMember[] = [];
+if (Array.isArray(project.data.team)) {
+  teamMembers = project.data.team;
+} else if (typeof project.data.team === 'string') {
+  teamMembers = [{ name: project.data.team, avatar: '/assets/img/matheus_franca.jpeg', role: 'Engineer' }];
+} else if (project.data.author) {
+  teamMembers = [{ name: project.data.author, avatar: '/assets/img/matheus_franca.jpeg', role: 'Engineer' }];
+} else {
+  teamMembers = [{
+    name: 'Matheus França',
+    avatar: '/assets/img/matheus_franca.jpeg',
+    url: 'https://www.linkedin.com/in/matheus-frança-b62044150',
+    role: 'Engineer'
+  }];
+}
+
+const wordCount = project.body.trim().split(/\s+/).length;
+const readingTime = `${Math.max(1, Math.ceil(wordCount / 200))} min read`;
+
+const allProjects = await getCollection('projects');
+const recentProjects = allProjects
+  .filter((p) => p.slug !== project.slug)
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .slice(0, 3)
+  .map((p) => {
+    const thumb = p.data.thumbnail || (typeof p.data.image === 'object' ? p.data.image?.src : p.data.image);
+    const words = p.body.trim().split(/\s+/).length;
+    return {
+      title: p.data.title,
+      url: `/posts/${p.slug}/`,
+      image: thumb,
+      date: p.data.date,
+      readingTime: `${Math.max(1, Math.ceil(words / 200))} min read`,
+      category: p.data.categories?.[0] || 'PROJECT',
+      tags: p.data.tags
+    };
+  });
+
+const heroImage = typeof project.data.image === 'object'
+  ? project.data.image?.src
+  : project.data.image || project.data.thumbnail;
+---
+
+<BaseLayout
+  title={`${project.data.title} | Matheus França`}
+  description={project.data.featured_description || project.data.description || `Technical project overview for ${project.data.title}`}
+  image={heroImage}
+  type="article"
+  publishDate={project.data.date}
+>
+  <TableOfContents title="PROJECT SECTIONS" />
+  <FigureFocus />
+
+  <article class="project-post">
+    <!-- Breadcrumb / Back Link & Share Menu -->
+    <div class="post-nav-top">
+      <a href="/projects/" class="back-link">
+        <span>&larr;</span> Back to all projects
+      </a>
+      <ShareMenu title={project.data.title} />
+    </div>
+
+    <!-- Header -->
+    <header class="post-header">
+      <!-- Project Authors Header Meta -->
+      <div class="team-header-row">
+        <div class="team-avatar-stack">
+          {teamMembers.map((member, idx) => {
+            const isLogo = Boolean(
+              member.avatar?.toLowerCase().includes('logo') ||
+              member.avatar?.toLowerCase().includes('cimatec') ||
+              member.role?.toLowerCase().includes('lab') ||
+              member.role?.toLowerCase().includes('institution')
+            );
+            return (
+              <a
+                href={member.url || '#'}
+                target={member.url ? "_blank" : undefined}
+                rel={member.url ? "noopener noreferrer" : undefined}
+                class:list={['stack-avatar-link', { 'has-logo': isLogo }]}
+                title={`${member.name}${member.role ? ` (${member.role})` : ''}`}
+                style={`z-index: ${teamMembers.length - idx};`}
+              >
+                <img
+                  src={member.avatar || "/assets/img/matheus_franca.jpeg"}
+                  alt={member.name}
+                  class:list={['stack-avatar-img', { 'avatar-logo': isLogo }]}
+                  width="40"
+                  height="40"
+                />
+              </a>
+            );
+          })}
+        </div>
+
+        <div class="team-header-info">
+          <div class="team-names-list">
+            {teamMembers.map((member, idx) => (
+              <span class="team-member-entry">
+                {member.url ? (
+                  <a href={member.url} target="_blank" rel="noopener noreferrer" class="team-author-link">
+                    {member.name}
+                  </a>
+                ) : (
+                  <span class="team-author-name">{member.name}</span>
+                )}
+                {idx < teamMembers.length - 1 && <span class="team-dot">&middot;</span>}
+              </span>
+            ))}
+          </div>
+
+          <div class="team-meta-line">
+            <time datetime={new Date(project.data.date).toISOString()} class="post-date">{formattedDate}</time>
+            <span class="meta-dot">&middot;</span>
+            <span class="reading-time">{readingTime}</span>
+            {project.data.featured && (
+              <>
+                <span class="meta-dot">&middot;</span>
+                <span class="featured-badge">Featured Project</span>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <h1 class="post-title">{project.data.title}</h1>
+
+      {formattedUpdatedDate && (
+        <div class="post-updated-row">
+          Updated: {formattedUpdatedDate}
+        </div>
+      )}
+
+      {project.data.featured_tags && project.data.featured_tags.length > 0 && (
+        <div class="post-tags-row">
+          {project.data.featured_tags.map((tag) => (
+            <span class="post-tag-pill">{tag}</span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    {project.data.author_note && <ArticleAuthorNote />}
+
+    {heroImage && (
+      <div class="hero-image-wrapper">
+        <img
+          src={heroImage}
+          alt={project.data.title}
+          class="preview-hero-img"
+          data-focus-image
+          data-caption={project.data.title}
+          tabindex="0"
+          role="button"
+          aria-label={`Enlarge cover image: ${project.data.title}`}
+          title="Click to enlarge cover image"
+        />
+      </div>
+    )}
+
+    <!-- Post Body -->
+    <div class="post-body markdown-content">
+      <Content />
+    </div>
+
+    <!-- Social Share Bar -->
+    <ShareBar title={project.data.title} description={project.data.featured_description || project.data.description} />
+
+    <!-- Recent Projects Section -->
+    {recentProjects.length > 0 && (
+      <RecentPosts
+        title="Recent Projects"
+        seeAllUrl="/projects/"
+        items={recentProjects}
+      />
+    )}
+
+    <!-- Footer Navigation -->
+    <footer class="post-footer">
+      <hr />
+      <div class="post-footer-nav">
+        <a href="/projects/" class="btn-footer-back">
+          <span>&larr;</span> Back to all projects
+        </a>
+        <a href="/" class="btn-footer-home">
+          Home
+        </a>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .project-post {
+    max-width: 100%;
+  }
+
+  .post-nav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .back-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    transition: transform var(--transition-fast);
+  }
+
+  .back-link:hover {
+    transform: translateX(-3px);
+    text-decoration: none;
+  }
+
+  .post-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* Team Header Row */
+  .team-header-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .team-avatar-stack {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding-top: 0.15rem;
+  }
+
+  .stack-avatar-link {
+    display: inline-block;
+    position: relative;
+    margin-left: -10px;
+    transition: transform var(--transition-fast), z-index var(--transition-fast);
+  }
+
+  .stack-avatar-link:first-child {
+    margin-left: 0;
+  }
+
+  .stack-avatar-link.has-logo {
+    margin-left: 4px;
+  }
+
+  .stack-avatar-link:hover {
+    transform: translateY(-2px) scale(1.12);
+    z-index: 50 !important;
+  }
+
+  .stack-avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    display: block;
+    background-color: var(--color-surface);
+  }
+
+  .stack-avatar-img.avatar-logo,
+  .stack-avatar-img[src*="logo"],
+  .stack-avatar-img[src*="cimatec"] {
+    object-fit: contain;
+    background-color: #ffffff;
+    padding: 3px;
+    border-color: var(--color-border);
+  }
+
+  .team-header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .team-names-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.65rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .team-member-entry {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .team-author-link {
+    font-weight: 700;
+    color: var(--color-heading);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .team-author-link:hover {
+    color: var(--color-accent);
+  }
+
+  .team-author-name {
+    font-weight: 700;
+    color: var(--color-heading);
+  }
+
+  .team-role-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-elevated);
+    line-height: 1.3;
+    flex-shrink: 0;
+  }
+
+  .team-role-tag.supervisor {
+    color: var(--color-highlight);
+    border-color: rgba(245, 158, 11, 0.4);
+    background: rgba(245, 158, 11, 0.1);
+  }
+
+  .team-role-tag.engineer {
+    color: var(--color-accent);
+    border-color: rgba(138, 180, 248, 0.4);
+    background: rgba(138, 180, 248, 0.1);
+  }
+
+  .team-dot {
+    color: var(--color-text-muted);
+    opacity: 0.45;
+    margin-left: 0.25rem;
+  }
+
+  .team-meta-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 640px) {
+    .team-header-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .team-avatar-stack {
+      padding-top: 0;
+      margin-bottom: 0.15rem;
+    }
+
+    .team-names-list {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+      width: 100%;
+    }
+
+    .team-member-entry {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .team-dot {
+      display: none;
+    }
+
+    .team-meta-line {
+      margin-top: 0.25rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--color-border);
+      width: 100%;
+    }
+  }
+
+  .meta-dot {
+    opacity: 0.6;
+  }
+
+  .featured-badge {
+    color: var(--color-highlight);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+
+  .post-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+
+  .post-updated-row {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+  }
+
+  .post-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .post-tag-pill {
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Cover image wrapper without strange bottom padding */
+  .hero-image-wrapper {
+    margin: 1.5rem 0 2.5rem 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    background: transparent;
+    line-height: 0;
+    display: block;
+  }
+
+  .hero-image-wrapper img,
+  .hero-image-wrapper .preview-hero-img {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: cover;
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    cursor: zoom-in;
+    transition: opacity var(--transition-fast);
+  }
+
+  .hero-image-wrapper .preview-hero-img:hover {
+    opacity: 0.95;
+  }
+
+  .hero-image-wrapper .preview-hero-img:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  /* Markdown post styling */
+  .markdown-content {
+    color: var(--color-text);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .markdown-content :global(h2) {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-top: 2.25rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .markdown-content :global(h3) {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-top: 1.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .markdown-content :global(p) {
+    margin-bottom: 1.25rem;
+  }
+
+  .markdown-content :global(p:has(> img)) {
+    text-align: center;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .markdown-content :global(img) {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .markdown-content :global(blockquote) {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1.25rem;
+    margin: 1.5rem 0;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .markdown-content :global(img + em),
+  .markdown-content :global(p:has(> img) > em),
+  .markdown-content :global(p:has(> img) + p:has(> em:only-child) > em) {
+    display: block;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .post-footer {
+    margin-top: 3.5rem;
+  }
+
+  .post-footer hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin-bottom: 1.5rem;
+  }
+
+  .post-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .btn-footer-back,
+  .btn-footer-home {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .btn-footer-back:hover,
+  .btn-footer-home:hover {
+    color: var(--color-highlight);
+    text-decoration: none;
+  }
+</style>

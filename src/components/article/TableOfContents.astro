@@ -1,0 +1,571 @@
+---
+// TableOfContents.astro - Notion-Style Minimized Dash Indicator & Expandable Floating Table of Contents
+interface Props {
+  title?: string;
+}
+
+const { title = 'Contents' } = Astro.props;
+---
+
+<div class="notion-toc-container" id="notion-toc" aria-label="Table of Contents">
+  <!-- 1. Minimized Notion Dash Bars -->
+  <button class="notion-toc-trigger" id="notion-toc-trigger" aria-expanded="false" aria-label="Toggle Table of Contents" type="button">
+    <div class="notion-ticks-track" id="notion-ticks-track">
+      <!-- Generated dynamically: small horizontal lines -->
+    </div>
+  </button>
+
+  <!-- 2. Expanded Floating Popover Card -->
+  <div class="notion-toc-popover" id="notion-toc-popover" role="dialog" aria-label="Table of Contents">
+    <div class="notion-toc-header">
+      <div class="notion-toc-header-left">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <line x1="3" y1="6" x2="3.01" y2="6"></line>
+          <line x1="3" y1="12" x2="3.01" y2="12"></line>
+          <line x1="3" y1="18" x2="3.01" y2="18"></line>
+        </svg>
+        <span class="notion-toc-title">{title}</span>
+      </div>
+    </div>
+
+    <ul class="notion-toc-list" id="notion-toc-list">
+      <!-- Populated dynamically with clickable links -->
+    </ul>
+  </div>
+</div>
+
+<!-- Standalone Floating Back to Top Button -->
+<button
+  class="floating-back-to-top"
+  id="floating-back-to-top"
+  type="button"
+  aria-label="Scroll to top of article"
+  title="Scroll to top of article"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+  <span>Top</span>
+</button>
+
+<style>
+  /* Container pinned to right margin, vertically centered */
+  .notion-toc-container {
+    position: fixed;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: none; /* Shown dynamically if headings exist */
+    font-family: var(--font-sans);
+  }
+
+  /* Minimized trigger button holding the dashes */
+  .notion-toc-trigger {
+    background: transparent;
+    border: none;
+    padding: 0.6rem 0.4rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    outline: none;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition-fast);
+  }
+
+  .notion-toc-trigger:hover,
+  .notion-toc-container:hover .notion-toc-trigger {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Vertical column of dashes */
+  .notion-ticks-track {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+  }
+
+  :global(.notion-tick) {
+    height: 2px;
+    background: var(--color-border);
+    border-radius: 2px;
+    transition: all 0.25s ease;
+    display: block;
+    width: 14px;
+  }
+
+  :global(.notion-tick.level-top) {
+    width: 18px;
+    opacity: 0.9;
+  }
+
+  :global(.notion-tick.level-h2) {
+    width: 16px;
+  }
+
+  :global(.notion-tick.level-h3) {
+    width: 10px;
+    opacity: 0.75;
+  }
+
+  /* Active line highlighted (white / accent glow like Notion) */
+  :global(.notion-tick.active) {
+    background: var(--color-heading);
+    width: 22px;
+    height: 2.5px;
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+  }
+
+  :global([data-theme="dark"] .notion-tick.active) {
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  }
+
+  :global([data-theme="light"] .notion-tick.active) {
+    background: var(--color-accent);
+    box-shadow: 0 0 8px var(--color-accent);
+  }
+
+  /* 2. Floating Popover Card */
+  .notion-toc-popover {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) translateX(10px) scale(0.96);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-glow);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg), 0 12px 32px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 0.85rem 1rem;
+    min-width: 250px;
+    max-width: 320px;
+    max-height: 75vh;
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  /* Expand on Hover or when Active on Touch */
+  .notion-toc-container:hover .notion-toc-popover,
+  .notion-toc-container:focus-within .notion-toc-popover,
+  .notion-toc-container.is-open .notion-toc-popover {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0) scale(1);
+  }
+
+  .notion-toc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .notion-toc-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    color: var(--color-highlight);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Standalone Floating Back to Top Button */
+  .floating-back-to-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 2rem;
+    z-index: 150;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.65rem;
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color var(--transition-fast),
+                border-color var(--transition-fast),
+                color var(--transition-fast);
+  }
+
+  .floating-back-to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .floating-back-to-top:hover {
+    color: var(--color-heading);
+    border-color: var(--color-accent);
+    background: var(--color-surface-hover);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .floating-back-to-top:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    .floating-back-to-top {
+      right: 1rem;
+      bottom: 1.25rem;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.78rem;
+    }
+  }
+
+  .notion-toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  :global(.notion-toc-item) {
+    line-height: 1.35;
+  }
+
+  :global(.notion-toc-item.level-top) {
+    border-bottom: 1px dashed var(--color-border);
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.25rem;
+  }
+
+  :global(.notion-toc-link.level-top) {
+    align-items: flex-start;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-heading);
+  }
+
+  :global(.notion-toc-link.level-top .notion-link-icon) {
+    margin-top: 2px;
+    color: var(--color-accent);
+  }
+
+  :global(.notion-toc-item.level-h3) {
+    padding-left: 0.75rem;
+  }
+
+  :global(.notion-toc-link) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+  }
+
+  :global(.notion-toc-link:hover) {
+    color: var(--color-heading);
+    background: var(--color-surface-hover);
+    text-decoration: none;
+  }
+
+  :global(.notion-toc-link.active) {
+    color: var(--color-accent);
+    font-weight: 700;
+    background: rgba(138, 180, 248, 0.12);
+  }
+
+  :global(.notion-link-dot) {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-border);
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+  }
+
+  :global(.notion-link-icon) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+  }
+
+  :global(.notion-toc-link:hover .notion-link-icon),
+  :global(.notion-toc-link.active .notion-link-icon) {
+    color: var(--color-accent);
+  }
+
+  :global(.notion-toc-link.active .notion-link-dot) {
+    background: var(--color-accent);
+    transform: scale(1.5);
+    box-shadow: 0 0 6px var(--color-accent);
+  }
+
+  /* Responsive: hide on very small mobile if screen is too narrow */
+  @media (max-width: 600px) {
+    .notion-toc-container {
+      right: 0.5rem;
+    }
+    .notion-toc-popover {
+      max-width: 260px;
+    }
+  }
+</style>
+
+<script is:inline>
+  function initNotionTOC() {
+    const container = document.getElementById('notion-toc');
+    const trigger = document.getElementById('notion-toc-trigger');
+    const ticksTrack = document.getElementById('notion-ticks-track');
+    const popoverList = document.getElementById('notion-toc-list');
+    const floatingTopBtn = document.getElementById('floating-back-to-top');
+    const content = document.querySelector('.markdown-content');
+
+    if (!container || !ticksTrack || !popoverList || !content) return;
+
+    // Reset
+    ticksTrack.innerHTML = '';
+    popoverList.innerHTML = '';
+
+    const headings = content.querySelectorAll('h2, h3');
+    if (headings.length === 0) {
+      container.style.display = 'none';
+      return;
+    }
+
+    function slugify(text) {
+      return text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '');
+    }
+
+    const entries = [];
+    let passedReferences = false;
+
+    // 1. Add Title Entry (scrolls to top of article)
+    const pageTitleEl = document.querySelector('h1.article-title, h1.post-title, h1') || content;
+    const articleTitleText = pageTitleEl?.textContent?.trim() || 'Top of article';
+
+    const topTick = document.createElement('span');
+    topTick.className = 'notion-tick level-top active';
+    topTick.dataset.targetId = 'top';
+    topTick.title = articleTitleText;
+    ticksTrack.appendChild(topTick);
+
+    const topLi = document.createElement('li');
+    topLi.className = 'notion-toc-item level-top';
+
+    const topLink = document.createElement('a');
+    topLink.href = '#top';
+    topLink.className = 'notion-toc-link level-top active';
+    topLink.dataset.targetId = 'top';
+    topLink.title = articleTitleText;
+
+    const topIcon = document.createElement('span');
+    topIcon.className = 'notion-link-icon';
+    topIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>`;
+
+    const topLabel = document.createElement('span');
+    topLabel.className = 'notion-link-text';
+    topLabel.textContent = articleTitleText;
+
+    topLink.appendChild(topIcon);
+    topLink.appendChild(topLabel);
+    topLi.appendChild(topLink);
+    popoverList.appendChild(topLi);
+
+    entries.push({ id: 'top', tick: topTick, link: topLink, el: pageTitleEl });
+
+    // 2. Add Heading entries
+    headings.forEach((h, index) => {
+      if (!h.id) {
+        h.id = slugify(h.textContent || '') || `section-${index}`;
+      }
+
+      const headingText = h.textContent?.trim() || '';
+      if (headingText === 'Author' || headingText === '' || headingText.length > 90 || h.hasAttribute('data-toc-ignore')) return;
+
+      const isRefSection = h.id.includes('reference') || headingText.toLowerCase().includes('references');
+
+      // Ignore subheadings under references section
+      if (passedReferences && h.tagName.toLowerCase() === 'h3') {
+        return;
+      }
+
+      if (isRefSection) {
+        passedReferences = true;
+      }
+
+      const level = h.tagName.toLowerCase();
+
+      // Create minimized dash
+      const tick = document.createElement('span');
+      tick.className = `notion-tick level-${level}`;
+      tick.dataset.targetId = h.id;
+      tick.title = headingText;
+      ticksTrack.appendChild(tick);
+
+      // Create popover link item
+      const li = document.createElement('li');
+      li.className = `notion-toc-item level-${level}`;
+
+      const a = document.createElement('a');
+      a.href = `#${h.id}`;
+      a.className = 'notion-toc-link';
+      a.dataset.targetId = h.id;
+
+      const dot = document.createElement('span');
+      dot.className = 'notion-link-dot';
+
+      const label = document.createElement('span');
+      label.textContent = headingText;
+
+      a.appendChild(dot);
+      a.appendChild(label);
+      li.appendChild(a);
+      popoverList.appendChild(li);
+
+      entries.push({ id: h.id, tick, link: a, el: h });
+    });
+
+    if (entries.length > 1) {
+      container.style.display = 'block';
+    } else {
+      container.style.display = 'none';
+      return;
+    }
+
+    // IntersectionObserver for tracking active section
+    let activeId = 'top';
+
+    const observer = new IntersectionObserver((observerEntries) => {
+      observerEntries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          activeId = entry.target.id || (entry.target === pageTitleEl ? 'top' : activeId);
+          updateActive();
+        }
+      });
+    }, {
+      rootMargin: '-10% 0px -65% 0px',
+      threshold: 0
+    });
+
+    // Observe headings and document scroll position
+    entries.forEach(({ el }) => {
+      if (el) observer.observe(el);
+    });
+
+    // Check scroll position for floating Top button and active section
+    function handleScroll() {
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      if (scrollY > 200) {
+        floatingTopBtn?.classList.add('is-visible');
+      } else {
+        floatingTopBtn?.classList.remove('is-visible');
+      }
+
+      if (scrollY < 180) {
+        activeId = 'top';
+        updateActive();
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    function updateActive() {
+      entries.forEach(({ id, tick, link }) => {
+        const isCurrent = (id === activeId);
+        tick.classList.toggle('active', isCurrent);
+        link.classList.toggle('active', isCurrent);
+      });
+    }
+
+    updateActive();
+
+    // Scroll to Top action handler
+    function scrollToTop(e) {
+      if (e) e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.pushState(null, '', window.location.pathname);
+      container.classList.remove('is-open');
+      trigger?.setAttribute('aria-expanded', 'false');
+      activeId = 'top';
+      updateActive();
+    }
+
+    floatingTopBtn?.addEventListener('click', scrollToTop);
+    topLink?.addEventListener('click', scrollToTop);
+
+    // Touch click support for mobile
+    trigger?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = container.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!container.contains(e.target)) {
+        container.classList.remove('is-open');
+        trigger?.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Smooth scroll navigation on link click
+    popoverList.querySelectorAll('.notion-toc-link:not(.level-top)').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.dataset.targetId;
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.pushState(null, '', `#${targetId}`);
+          container.classList.remove('is-open');
+          trigger?.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNotionTOC);
+  } else {
+    initNotionTOC();
+  }
+  document.addEventListener('astro:page-load', initNotionTOC);
+  document.addEventListener('astro:after-swap', initNotionTOC);
+</script>

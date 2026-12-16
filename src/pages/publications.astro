@@ -1,0 +1,335 @@
+---
+// publications.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const publications = [
+  {
+    title: 'Collaboration of Heterogeneous Robots in a Civil Construction Environment: A Modular and Integrative Proposal (In Portuguese)',
+    authors: 'França, Matheus Henrique Nunes',
+    venue: 'MSc dissertation, Federal University of Bahia (UFBA)',
+    year: '2024',
+    category: 'multi-robot',
+    categoryLabel: 'Multi-Robot',
+    url: 'https://repositorio.ufba.br/handle/ri/40716',
+    featured: true
+  },
+  {
+    title: 'Towards Efficient Heterogeneous Multi-Robot Collaboration in Dynamic Unity-Based Civil Construction Simulations',
+    authors: 'França, Matheus and Lepikson, Herman',
+    venue: 'XII National Congress of Mechanical Engineering (CONEM)',
+    year: '2024',
+    category: 'multi-robot',
+    categoryLabel: 'Multi-Robot',
+    url: 'https://www.sistema.abcm.org.br/articleFiles/download/45341'
+  },
+  {
+    title: 'Autonomous Robotic System for Visual Inspection in Electrical Substations and Cable Galleries',
+    authors: 'França, Matheus; Lima, Rebeca; Cerbantes, Marcel Chuma; Pinheiro, Oberdan R. and Lepikson, Herman',
+    venue: '20th IEEE Latin American Robotics Symposium (LARS) / 15th Brazilian Symposium on Robotics (SBR)',
+    pages: 'pp. 421–426',
+    year: '2023',
+    doi: '10.1109/LARS/SBR/WRE59448.2023.10332970',
+    category: 'subot',
+    categoryLabel: 'SUBOT',
+    url: 'https://doi.org/10.1109/LARS/SBR/WRE59448.2023.10332970',
+    featured: true
+  },
+  {
+    title: 'Design, Manufacturing and Testing of a Two-Wheeled Self-Balancing Robot',
+    authors: 'Souza, Lucas Lins and França, Matheus Henrique Nunes',
+    venue: 'Journal of Bioengineering, Technologies and Health, 7(1)',
+    pages: 'pp. 37–42',
+    year: '2024',
+    doi: '10.34178/jbth.v7i1.364',
+    category: 'bbot',
+    categoryLabel: 'Bbot',
+    url: 'https://www.jbth.com.br/index.php/JBTH/article/view/364'
+  },
+  {
+    title: 'Heterogeneous Multi-Robot System for Manipulation and Inspection of Interesting Objects in Civil Construction',
+    authors: 'França, Matheus and Lepikson, Herman',
+    venue: 'Conference on Complex Systems: Unraveling the Complexity of Industry 4.0 Technologies',
+    year: '2023',
+    category: 'multi-robot',
+    categoryLabel: 'Multi-Robot',
+    url: 'https://doity.com.br/certificados_artigos/imprimir_certificado_artigo/d15424abebcc17d790cacff9bdbe3a236b07293f'
+  },
+  {
+    title: 'Development of an Advanced Perception System for Optimization of the Autonomy of the SUBOT Platform (In Portuguese)',
+    authors: 'França, Matheus and Lima, Rebeca',
+    venue: 'VIII Seminário de Avaliação de Pesquisa Científica e Tecnológica (SAPCT) e VII Workshop de Integração e Capacitação em Processamento de Alto Desempenho (ICPAD)',
+    year: '2023',
+    category: 'subot',
+    categoryLabel: 'SUBOT',
+    url: 'https://doity.com.br/certificados_artigos/imprimir_certificado_artigo/9f0fc14a1d6f34d13265a654643678f372640bb4'
+  },
+  {
+    title: 'ADAM - A Virtual Humanoid Robot Model Based on Open-Source Approach',
+    authors: 'França, Matheus; Oliveira, Fredson and Pinheiro, Oberdan',
+    venue: 'Blucher Proceedings, Vol. 7, No. 2',
+    year: '2020',
+    category: 'adam',
+    categoryLabel: 'ADAM',
+    url: 'https://doi.org/10.5151/siintec2020-ADAM'
+  },
+  {
+    title: 'Humanoid Prototype Development Through 3D Printing for New Technologies',
+    authors: 'França, Matheus; Oliveira, Fredson and Pinheiro, Oberdan',
+    venue: 'Journal of Bioengineering and Technology Applied to Health, Vol. 2, No. 4',
+    year: '2020',
+    category: 'adam',
+    categoryLabel: 'ADAM',
+    url: 'https://www.jbth.com.br/index.php/JBTH/article/view/90'
+  },
+  {
+    title: 'Comparative Analysis of Multivariate Regression Methods for Calibration Between RGB Camera and 3D Laser Scanner (In Portuguese)',
+    authors: 'França, Matheus and Souza, Tiago',
+    venue: 'V SAPCT / IV ICPAD Workshop',
+    year: '2020',
+    category: 'horus',
+    categoryLabel: 'Horus',
+    url: 'https://doity.com.br/certificados_artigos/imprimir_certificado_artigo/fe8203438726a11102539362f53c450d0723828f'
+  },
+  {
+    title: 'Development of a Humanoid Prototype Through 3D Printing for the Development of New Technologies (In Portuguese)',
+    authors: 'França, Matheus; Oliveira, Fredson and Pinheiro, Oberdan',
+    venue: 'Blucher Engineering Proceedings, Vol. 6, No. 3',
+    year: '2019',
+    category: 'adam',
+    categoryLabel: 'ADAM',
+    url: 'https://doi.org/10.5151/siintec2019-19'
+  }
+];
+
+publications.sort((a, b) => Number(b.year) - Number(a.year));
+
+const categories = [
+  { key: 'all', label: 'Show All' },
+  { key: 'multi-robot', label: 'Multi-Robot' },
+  { key: 'subot', label: 'SUBOT' },
+  { key: 'adam', label: 'ADAM' },
+  { key: 'bbot', label: 'Bbot' },
+  { key: 'horus', label: 'Horus' }
+];
+---
+
+<BaseLayout
+  title="Academic Publications & Research | Matheus França"
+  description="Peer-reviewed robotics papers, master's dissertation, and conference proceedings on multi-robot coordination, autonomous inspection systems, humanoid robotics, and sensor calibration."
+>
+  <div class="page-header">
+    <h1 class="page-title">Publications &amp; Research</h1>
+    <p class="page-description">
+      My MSc dissertation, journal papers, conference proceedings and presentations in robotics.
+    </p>
+  </div>
+
+  <!-- Filter Buttons -->
+  <div class="filter-btn-container" id="pubFilterButtons">
+    {categories.map((cat, idx) => (
+      <button
+        class={`filter-btn ${idx === 0 ? 'active' : ''}`}
+        data-filter={cat.key}
+        type="button"
+      >
+        {cat.label}
+      </button>
+    ))}
+  </div>
+
+  <!-- Publications Grid -->
+  <div class="publications-list" id="pubList">
+    {publications.map((pub) => (
+      <div class="pub-card glass-card glass-card-interactive" data-category={pub.category}>
+        <div class="pub-top-meta">
+          <span class="pub-badge">{pub.categoryLabel}</span>
+          <span class="pub-year">{pub.year}</span>
+        </div>
+
+        <h2 class="pub-title">
+          <a href={pub.url} target="_blank" rel="noopener noreferrer">
+            {pub.title}
+          </a>
+        </h2>
+
+        <p class="pub-authors">{pub.authors}</p>
+        <p class="pub-venue">
+          {pub.venue}
+          {pub.pages && <span> &bull; {pub.pages}</span>}
+          {pub.doi && <span> &bull; DOI: {pub.doi}</span>}
+        </p>
+
+        <div class="pub-footer">
+          <a href={pub.url} target="_blank" rel="noopener noreferrer" class="pub-link">
+            <span>{pub.url.includes('/certificados_artigos/') ? 'View certificate' : 'View publication'} &rarr;</span>
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    margin-bottom: 0.5rem;
+  }
+
+  .page-description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+    max-width: 680px;
+  }
+
+  .filter-btn-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter-btn {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-heading);
+    background-color: var(--color-surface-elevated);
+  }
+
+  .filter-btn.active {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .publications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .pub-card {
+    padding: 1.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+
+  .pub-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .pub-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-highlight);
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .pub-year {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  .pub-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 0.45rem 0;
+  }
+
+  .pub-title a {
+    color: var(--color-heading);
+    text-decoration: none;
+  }
+
+  .pub-title a:hover {
+    color: var(--color-accent);
+  }
+
+  .pub-authors {
+    font-size: 0.88rem;
+    color: var(--color-text);
+    margin-bottom: 0.35rem;
+  }
+
+  .pub-venue {
+    overflow-wrap: anywhere;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .pub-footer {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .pub-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .pub-link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<script is:inline>
+  function setupPubFilter() {
+    const buttons = document.querySelectorAll('#pubFilterButtons .filter-btn');
+    const cards = document.querySelectorAll('#pubList .pub-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        cards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  }
+  setupPubFilter();
+  document.addEventListener('astro:after-swap', setupPubFilter);
+</script>

@@ -1,0 +1,177 @@
+---
+// ArticleCard.astro
+interface Props {
+  title: string;
+  description: string;
+  thumbnail?: string;
+  url: string;
+  tags?: string[];
+  date?: string | Date;
+  category?: string;
+}
+
+const { title, description, thumbnail, url, tags = [], date, category } = Astro.props;
+
+const formattedDate = date
+  ? new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short' })
+  : null;
+---
+
+<div class="article-card glass-card glass-card-interactive">
+  {thumbnail && (
+    <div class="card-thumb-wrapper">
+      <img src={thumbnail} alt={title} class="card-thumb" loading="lazy" />
+    </div>
+  )}
+
+  <div class="card-content">
+    {category && <span class="card-category">{category}</span>}
+
+    <h3 class="card-title">
+      <a href={url} class="card-link">{title}</a>
+    </h3>
+
+    <p class="card-desc">
+      {description}
+    </p>
+
+    {tags.length > 0 && (
+      <div class="card-tags">
+        {tags.map((tag) => (
+          <span class="card-tag">{tag}</span>
+        ))}
+      </div>
+    )}
+
+    <div class="card-footer">
+      {formattedDate && <span class="card-date">{formattedDate}</span>}
+      <a href={url} class="card-cta" aria-hidden="true" tabindex="-1">
+        Read article <span>&rarr;</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-thumb-wrapper {
+    height: 180px;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .card-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+  }
+
+  .article-card:hover .card-thumb {
+    transform: scale(1.03);
+  }
+
+  .card-content {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-category {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-highlight);
+    margin-bottom: 0.35rem;
+  }
+
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.35;
+  }
+
+  .card-title a {
+    color: var(--color-heading);
+    text-decoration: none;
+  }
+
+  .card-link::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: var(--color-text);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    flex-grow: 1;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-tag {
+    font-size: 0.72rem;
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.8rem;
+  }
+
+  .card-date {
+    color: var(--color-text-muted);
+  }
+
+  .card-cta {
+    color: var(--color-accent);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+
+  .card-cta span {
+    transition: transform var(--transition-fast);
+  }
+
+  .article-card:hover .card-cta span {
+    transform: translateX(3px);
+  }
+</style>

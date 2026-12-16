@@ -1,0 +1,243 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { experiences, volunteerWorks } from '../data/professional';
+---
+
+<BaseLayout
+  title="Professional Experience | Matheus França"
+  description="Career timeline of Matheus França across SteerAI (Abu Dhabi, UAE) and SENAI CIMATEC (Salvador, Brazil) in autonomous systems and decision-making."
+>
+  <div class="page-header">
+    <h1 class="page-title">Professional Experience</h1>
+    <p class="page-description">
+      Career trajectory spanning industry autonomy stacks, industrial inspection robotics, computer vision research, and autonomous mobile robot development.
+    </p>
+  </div>
+
+  <div class="timeline-container">
+    {experiences.map((exp) => (
+      <div class={`timeline-card glass-card ${exp.current ? 'current-role' : ''}`}>
+        <div class="card-top-row">
+          <div>
+            <h2 class="company-name">
+              <a href={exp.companyUrl}>{exp.company}</a>{exp.partner && ` / ${exp.partner}`}
+            </h2>
+            <div class="role-title">{exp.role}</div>
+          </div>
+          <div class="period-badge-wrapper">
+            <span class={`period-badge ${exp.current ? 'current-badge' : ''}`}>
+              {exp.period}
+            </span>
+          </div>
+        </div>
+
+        <div class="location-row">
+          <span>{exp.location}</span>
+          <span class="dot-separator">&bull;</span>
+          <span>{exp.modality}</span>
+        </div>
+
+        {exp.framework && (
+          <div class="framework-text">
+            <strong>Focus:</strong> {exp.framework}
+          </div>
+        )}
+
+        <ul class="highlights-list">
+          {exp.highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="volunteer-section">
+    <h2 class="volunteer-heading">Volunteer Work &amp; Community</h2>
+    <div class="volunteer-grid">
+      {volunteerWorks.map((v) => (
+        <div class="volunteer-card glass-card">
+          <div class="volunteer-year">{v.year}</div>
+          <h3 class="volunteer-role">{v.role}</h3>
+          <div class="volunteer-org">{v.organization}</div>
+          <p class="volunteer-desc">{v.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    margin-bottom: 0.5rem;
+  }
+
+  .page-description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+    max-width: 680px;
+  }
+
+  .timeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .timeline-card {
+    padding: 1.5rem;
+  }
+
+  .current-role {
+    border-color: var(--color-border-glow);
+    box-shadow: 0 0 15px rgba(var(--color-accent-rgb), 0.08);
+  }
+
+  .card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .company-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin: 0 0 0.2rem 0;
+  }
+
+  .company-name a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-text-muted);
+    text-underline-offset: 0.2em;
+  }
+
+  .company-name a:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
+
+  .role-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .period-badge {
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+
+  .current-badge {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .location-row {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.85rem;
+  }
+
+  .dot-separator {
+    margin: 0 0.35rem;
+  }
+
+  .framework-text {
+    font-size: 0.88rem;
+    color: var(--color-text);
+    background-color: var(--color-surface-elevated);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--color-accent);
+  }
+
+  .highlights-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--color-text);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .highlights-list li {
+    margin-bottom: 0.5rem;
+  }
+
+  .volunteer-section {
+    margin-top: 2.5rem;
+  }
+
+  .volunteer-heading {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 1.25rem;
+  }
+
+  .volunteer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .volunteer-card {
+    padding: 1.25rem;
+  }
+
+  .volunteer-year {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .volunteer-role {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin: 0 0 0.25rem 0;
+  }
+
+  .volunteer-org {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .volunteer-desc {
+    font-size: 0.85rem;
+    color: var(--color-text);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    .volunteer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

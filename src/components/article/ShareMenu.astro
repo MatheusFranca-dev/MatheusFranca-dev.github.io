@@ -1,0 +1,302 @@
+---
+// ShareMenu.astro - Top-right kebab menu with "Share Post" popup matching reference design
+interface Props {
+  title?: string;
+}
+
+const { title = '' } = Astro.props;
+---
+
+<div class="share-kebab-container" data-kebab-menu>
+  <button
+    type="button"
+    class="share-kebab-trigger"
+    aria-label="Share post options"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    title="Share Post"
+  >
+    <!-- Three vertical dots matching screenshot -->
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="12" cy="5" r="2.2"></circle>
+      <circle cx="12" cy="12" r="2.2"></circle>
+      <circle cx="12" cy="19" r="2.2"></circle>
+    </svg>
+  </button>
+
+  <div class="share-kebab-dropdown" role="dialog" aria-modal="false" aria-label="Share Post">
+    <div class="share-dropdown-title">Share Post</div>
+    <div class="share-dropdown-buttons">
+      <!-- Facebook circular button -->
+      <a
+        href="#"
+        class="share-circle-btn share-circle-fb"
+        data-share-action="facebook"
+        title="Share on Facebook"
+        aria-label="Share on Facebook"
+        rel="noopener noreferrer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      </a>
+
+      <!-- X / Twitter circular button -->
+      <a
+        href="#"
+        class="share-circle-btn share-circle-x"
+        data-share-action="twitter"
+        title="Share on X"
+        aria-label="Share on X"
+        rel="noopener noreferrer"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+
+      <!-- LinkedIn circular button -->
+      <a
+        href="#"
+        class="share-circle-btn share-circle-in"
+        data-share-action="linkedin"
+        title="Share on LinkedIn"
+        aria-label="Share on LinkedIn"
+        rel="noopener noreferrer"
+      >
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z"/>
+        </svg>
+      </a>
+
+      <!-- Copy Link circular button -->
+      <button
+        type="button"
+        class="share-circle-btn share-circle-copy"
+        data-share-action="copy"
+        title="Copy Link"
+        aria-label="Copy Link"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setupKebabMenus() {
+    const menus = document.querySelectorAll('[data-kebab-menu]');
+    menus.forEach((menu) => {
+      if (menu.hasAttribute('data-initialized')) return;
+      menu.setAttribute('data-initialized', 'true');
+
+      const trigger = menu.querySelector('.share-kebab-trigger');
+      const dropdown = menu.querySelector('.share-kebab-dropdown');
+
+      function getShareUrl() {
+        const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+        const isLocal =
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1' ||
+          window.location.protocol === 'file:' ||
+          window.location.hostname.endsWith('.internal') ||
+          window.location.hostname.startsWith('192.168.');
+        if (isLocal) {
+          if (canonical && !canonical.includes('localhost')) return canonical;
+          return 'https://matheusfranca-dev.github.io' + window.location.pathname;
+        }
+        return canonical || window.location.href;
+      }
+
+      function toggleDropdown(open?: boolean) {
+        const isOpen = open !== undefined ? open : !dropdown?.classList.contains('is-open');
+        dropdown?.classList.toggle('is-open', isOpen);
+        trigger?.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      trigger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropdown();
+      });
+
+      menu.querySelectorAll('[data-share-action]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const action = btn.getAttribute('data-share-action');
+          const shareUrl = getShareUrl();
+          const title = document.title;
+
+          if (action === 'facebook') {
+            window.open(
+              `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`,
+              '_blank',
+              'noopener,noreferrer,width=600,height=500'
+            );
+            toggleDropdown(false);
+          } else if (action === 'twitter') {
+            window.open(
+              `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(title)}`,
+              '_blank',
+              'noopener,noreferrer,width=600,height=500'
+            );
+            toggleDropdown(false);
+          } else if (action === 'linkedin') {
+            // Also write to clipboard so user has it ready
+            navigator.clipboard?.writeText(shareUrl).catch(() => {});
+            window.open(
+              `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
+              '_blank',
+              'noopener,noreferrer,width=600,height=500'
+            );
+            toggleDropdown(false);
+          } else if (action === 'copy') {
+            navigator.clipboard.writeText(shareUrl).then(() => {
+              window.dispatchEvent(new CustomEvent('show-share-toast', { detail: { message: 'Link copied to clipboard!' } }));
+            }).catch(() => {
+              window.dispatchEvent(new CustomEvent('show-share-toast', { detail: { message: 'Could not copy link' } }));
+            });
+            toggleDropdown(false);
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target as Node)) {
+          toggleDropdown(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && dropdown?.classList.contains('is-open')) {
+          toggleDropdown(false);
+          (trigger as HTMLElement)?.focus();
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupKebabMenus);
+  } else {
+    setupKebabMenus();
+  }
+  document.addEventListener('astro:page-load', setupKebabMenus);
+</script>
+
+<style>
+  .share-kebab-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .share-kebab-trigger {
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    padding: 0.35rem;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+    line-height: 1;
+  }
+
+  .share-kebab-trigger:hover,
+  .share-kebab-trigger[aria-expanded="true"] {
+    color: var(--color-highlight);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .share-kebab-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 120;
+    min-width: 260px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25);
+    padding: 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.96);
+    transform-origin: top right;
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  }
+
+  .share-kebab-dropdown.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .share-dropdown-title {
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 1.1rem;
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+
+  .share-dropdown-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    width: 100%;
+  }
+
+  .share-circle-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+  }
+
+  .share-circle-btn:hover {
+    transform: translateY(-2px) scale(1.08);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .share-circle-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .share-circle-fb {
+    background-color: #3b5998;
+  }
+
+  .share-circle-x {
+    background-color: #4fa5e8;
+  }
+
+  .share-circle-in {
+    background-color: #0077b5;
+  }
+
+  .share-circle-copy {
+    background-color: #374151;
+  }
+</style>

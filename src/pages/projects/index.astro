@@ -1,0 +1,76 @@
+---
+// projects/index.astro
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const allProjects = await getCollection('projects');
+
+// Sort: featured first (by order), then by date descending
+const sortedProjects = allProjects.sort((a, b) => {
+  if (a.data.featured && b.data.featured) {
+    return (a.data.featured_order || 99) - (b.data.featured_order || 99);
+  }
+  if (a.data.featured) return -1;
+  if (b.data.featured) return 1;
+  return new Date(b.data.date).getTime() - new Date(a.data.date).getTime();
+});
+---
+
+<BaseLayout
+  title="Robotics Projects & Autonomous Systems | Matheus França"
+  description="Complete robotics engineering project archive spanning decision-making frameworks, autonomous ground vehicles, multi-robot collaboration, humanoid robotics, and industrial inspection platforms."
+>
+  <div class="page-header">
+    <h1 class="page-title">Robotics Projects</h1>
+    <p class="page-description">
+      Complete portfolio archive of 18 robotics projects developed across industry R&amp;D, master's research, and open-source engineering.
+    </p>
+  </div>
+
+  <div class="projects-list-grid">
+    {sortedProjects.map((project) => (
+      <ProjectCard
+        title={project.data.title}
+        description={project.data.featured_description || project.data.description || ''}
+        thumbnail={project.data.thumbnail}
+        url={`/posts/${project.slug}/`}
+        tags={project.data.tags || project.data.featured_tags || []}
+        date={project.data.date}
+        category={project.data.category || project.data.categories?.[0]}
+      />
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    margin-bottom: 0.5rem;
+  }
+
+  .page-description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+    max-width: 680px;
+  }
+
+  .projects-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 850px) {
+    .projects-list-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
